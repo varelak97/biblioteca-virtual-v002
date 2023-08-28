@@ -9,4 +9,87 @@ allow_embedding: false
 name: PRODUCCION V002
 runtime_options: {version: 2, client_version: '3', server_version: python3-full, server_spec: null}
 startup_form: null
+db_schema:
+  produccion_bibliotecavirtual_registros:
+    title: Produccion_BibliotecaVirtual_Registros
+    client: none
+    server: full
+    columns:
+    - name: id_renglon
+      admin_ui: {width: 200}
+      type: number
+    - name: id_registro_entrada
+      admin_ui: {width: 200}
+      type: number
+    - name: registro_principal
+      admin_ui: {width: 200}
+      type: bool
+    - name: id_numero_parte
+      admin_ui: {width: 200}
+      type: number
+    - name: amef
+      admin_ui: {width: 200}
+      type: media
+    - name: empaque
+      admin_ui: {width: 200}
+      type: media
+    - name: instruccion_interna
+      admin_ui: {width: 200}
+      type: media
+    - name: plan_control
+      admin_ui: {width: 200}
+      type: media
+    - name: diagrama_flujo
+      admin_ui: {width: 200}
+      type: media
+    - name: comentario_renglon
+      admin_ui: {width: 200}
+      type: string
+    - name: operacion
+      admin_ui: {width: 200}
+      type: string
+    - name: id_usuario_registrador
+      admin_ui: {width: 200}
+      type: number
+    - name: marca_temporal
+      admin_ui: {width: 200}
+      type: datetime
+  produccion_bibliotecavirtual_equipotrabajo:
+    title: Produccion_BibliotecaVirtual_EquipoTrabajo
+    client: none
+    server: full
+    columns:
+    - name: id_renglon
+      admin_ui: {width: 200}
+      type: number
+    - name: registro_principal
+      admin_ui: {width: 200}
+      type: bool
+    - name: amef
+      admin_ui: {width: 200}
+      type: simpleObject
+    - name: empaque
+      admin_ui: {width: 200}
+      type: simpleObject
+    - name: instruccion_interna
+      admin_ui: {width: 200}
+      type: simpleObject
+    - name: plan_control
+      admin_ui: {width: 200}
+      type: simpleObject
+    - name: diagrama_flujo
+      admin_ui: {width: 200}
+      type: simpleObject
+    - name: comentario_renglon
+      admin_ui: {width: 200}
+      type: string
+    - name: operacion
+      admin_ui: {width: 200}
+      type: string
+    - name: id_usuario_registrador
+      admin_ui: {width: 200}
+      type: number
+    - name: marca_temporal
+      admin_ui: {width: 200}
+      type: datetime
 renamed: true

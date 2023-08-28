@@ -17,6 +17,7 @@ components:
     layout_properties: {grid_position: 'OWTOXX,ZTYSGZ'}
   data_bindings:
   - {property: visible, code: 'bool(self.item[''amef''])'}
+  event_bindings: {click: link_amef_click}
 - type: FileLoader
   properties:
     role: elevated-button
@@ -46,6 +47,7 @@ components:
   layout_properties: {column: DMKUZC}
   data_bindings:
   - {property: visible, code: 'not bool(self.item[''amef''])'}
+  event_bindings: {change: file_loader_amef_change}
 - type: Link
   properties: {col_widths: '{}'}
   name: link_empaque
@@ -60,6 +62,7 @@ components:
     layout_properties: {grid_position: 'OWTOXX,ZTYSGZ'}
   data_bindings:
   - {property: visible, code: 'bool(self.item[''empaque''])'}
+  event_bindings: {click: link_empaque_click}
 - type: Link
   properties: {col_widths: '{}'}
   name: link_instruccion_interna
@@ -74,6 +77,7 @@ components:
     layout_properties: {grid_position: 'OWTOXX,ZTYSGZ'}
   data_bindings:
   - {property: visible, code: 'bool(self.item[''instruccion_interna''])'}
+  event_bindings: {click: link_instruccion_interna_click}
 - type: Link
   properties: {col_widths: '{}'}
   name: link_plan_control
@@ -88,6 +92,7 @@ components:
     layout_properties: {grid_position: 'OWTOXX,ZTYSGZ'}
   data_bindings:
   - {property: visible, code: 'bool(self.item[''plan_control''])'}
+  event_bindings: {click: link_plan_control_click}
 - type: Link
   properties: {col_widths: '{}'}
   name: link_diagrama_flujo
@@ -102,7 +107,7 @@ components:
     layout_properties: {grid_position: 'OWTOXX,ZTYSGZ'}
   data_bindings:
   - {property: visible, code: 'bool(self.item[''diagrama_flujo''])'}
-  event_bindings: {}
+  event_bindings: {click: link_diagrama_flujo_click}
 - type: FileLoader
   properties:
     role: elevated-button
@@ -132,6 +137,7 @@ components:
   layout_properties: {column: ORXBEH}
   data_bindings:
   - {property: visible, code: 'not bool(self.item[''empaque''])'}
+  event_bindings: {change: file_loader_empaque_change}
 - type: FileLoader
   properties:
     role: elevated-button
@@ -161,6 +167,7 @@ components:
   layout_properties: {column: ONWXBT}
   data_bindings:
   - {property: visible, code: 'not bool(self.item[''instruccion_interna''])'}
+  event_bindings: {change: file_loader_instruccion_interna_change}
 - type: FileLoader
   properties:
     role: elevated-button
@@ -190,6 +197,7 @@ components:
   layout_properties: {column: JFTPTI}
   data_bindings:
   - {property: visible, code: 'not bool(self.item[''plan_control''])'}
+  event_bindings: {change: file_loader_plan_control_change}
 - type: FileLoader
   properties:
     role: elevated-button
@@ -219,10 +227,11 @@ components:
   layout_properties: {column: BTJQKJ}
   data_bindings:
   - {property: visible, code: 'not bool(self.item[''diagrama_flujo''])'}
+  event_bindings: {change: file_loader_diagrama_flujo_change}
 - type: Link
   properties: {}
   name: link_numero_parte
   layout_properties: {column: BQZFHA}
   data_bindings:
-  - {property: text, code: 'self.item[''numero_parte'']'}
+  - {property: text, code: 'self.item[''id_numero_parte'']'}
 is_package: true

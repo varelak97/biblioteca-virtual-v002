@@ -30,7 +30,7 @@ components:
     properties:
       role: tonal-data-grid
       columns:
-      - {id: BQZFHA, title: N° PARTE, data_key: numero_parte, $$hashKey: 'object:4270'}
+      - {id: BQZFHA, title: N° PARTE, data_key: id_numero_parte, $$hashKey: 'object:4270'}
       - {id: DMKUZC, title: AMEF, data_key: amef, $$hashKey: 'object:4389'}
       - {id: ORXBEH, title: INSTRUCCIÓN DE EMPAQUE, data_key: empaque, $$hashKey: 'object:4272'}
       - {id: ONWXBT, title: INSTRUCCIÓN INTERNA, data_key: instruccion_interna, $$hashKey: 'object:4271'}
@@ -40,7 +40,7 @@ components:
       tooltip: ''
       border: ''
       foreground: ''
-      rows_per_page: 20
+      rows_per_page: 2000
       visible: true
       wrap_on: never
       show_page_controls: true
@@ -50,6 +50,21 @@ components:
     name: data_grid_biblioteca_virtual
     layout_properties: {grid_position: 'LMOOJC,ZRUZIS'}
     components:
+    - type: DataRowPanel
+      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+        auto_display_data: true, visible: true, item: null, font_size: null, font: '',
+        spacing_above: none, spacing_below: none, italic: false, background: 'theme:Secondary',
+        bold: false, underline: false}
+      name: data_row_filtros
+      layout_properties: {}
+      components:
+      - type: TextBox
+        properties: {role: outlined, align: left, hide_text: false, tooltip: '', placeholder: Buscar...,
+          border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+          font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
+          background: 'theme:On Primary', bold: false, underline: false}
+        name: text_box_filtro_numero_parte
+        layout_properties: {column: BQZFHA}
     - type: RepeatingPanel
       properties: {spacing_above: none, spacing_below: none, item_template: PRODUCCION_BIBLIOTECAVIRTUAL.RowTemplate1}
       name: repeating_panel_biblioteca
