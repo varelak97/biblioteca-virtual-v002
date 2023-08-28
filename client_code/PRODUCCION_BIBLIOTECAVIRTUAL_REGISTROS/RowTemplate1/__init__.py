@@ -39,6 +39,20 @@ class RowTemplate1(RowTemplate1Template):
     """This method is called when the link is clicked"""
     pass
 
+  def cambio_file_loader(self, file_loader):
+    if len(file_loader.files) > 0:
+      file_loader.text = f"({len(file_loader.files)})"
+      self.parent.parent.parent.parent.raise_event(
+        'x-subir_archivo',
+        datos = {
+          'clave': file_loader.tag,
+          'archivo': file_loader.file,
+          'numero_parte': self.link_numero_parte.text
+        }
+      )
+    else:
+      file_loader.text = "SUBIR"
+
   def file_loader_amef_change(self, file, **event_args):
     if len(self.file_loader_amef.files) > 0:
       self.file_loader_amef.text = f"({len(self.file_loader_amef.files)})"

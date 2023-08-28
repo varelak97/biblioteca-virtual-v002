@@ -47,6 +47,7 @@ components:
   layout_properties: {column: DMKUZC}
   data_bindings:
   - {property: visible, code: 'not bool(self.item[''amef''])'}
+  - {property: tag, code: '''amef'''}
   event_bindings: {change: file_loader_amef_change}
 - type: Link
   properties: {col_widths: '{}'}
@@ -137,6 +138,7 @@ components:
   layout_properties: {column: ORXBEH}
   data_bindings:
   - {property: visible, code: 'not bool(self.item[''empaque''])'}
+  - {property: tag, code: '''empaque'''}
   event_bindings: {change: file_loader_empaque_change}
 - type: FileLoader
   properties:
@@ -167,6 +169,7 @@ components:
   layout_properties: {column: ONWXBT}
   data_bindings:
   - {property: visible, code: 'not bool(self.item[''instruccion_interna''])'}
+  - {property: tag, code: '''instruccion_interna'''}
   event_bindings: {change: file_loader_instruccion_interna_change}
 - type: FileLoader
   properties:
@@ -197,6 +200,7 @@ components:
   layout_properties: {column: JFTPTI}
   data_bindings:
   - {property: visible, code: 'not bool(self.item[''plan_control''])'}
+  - {property: tag, code: '''plan_control'''}
   event_bindings: {change: file_loader_plan_control_change}
 - type: FileLoader
   properties:
@@ -227,6 +231,7 @@ components:
   layout_properties: {column: BTJQKJ}
   data_bindings:
   - {property: visible, code: 'not bool(self.item[''diagrama_flujo''])'}
+  - {property: tag, code: '''diagrama_flujo'''}
   event_bindings: {change: file_loader_diagrama_flujo_change}
 - type: Link
   properties: {}
