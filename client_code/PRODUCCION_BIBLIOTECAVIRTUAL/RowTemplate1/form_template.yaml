@@ -25,7 +25,7 @@ components:
     align: center
     tooltip: ''
     border: ''
-    file_types: null
+    file_types: .pdf
     enabled: true
     files: []
     foreground: ''
@@ -115,7 +115,7 @@ components:
     align: center
     tooltip: ''
     border: ''
-    file_types: null
+    file_types: .pdf
     enabled: true
     files: []
     foreground: ''
@@ -145,7 +145,7 @@ components:
     align: center
     tooltip: ''
     border: ''
-    file_types: null
+    file_types: .pdf
     enabled: true
     files: []
     foreground: ''
@@ -175,7 +175,7 @@ components:
     align: center
     tooltip: ''
     border: ''
-    file_types: null
+    file_types: .pdf
     enabled: true
     files: []
     foreground: ''
@@ -205,7 +205,7 @@ components:
     align: center
     tooltip: ''
     border: ''
-    file_types: null
+    file_types: .pdf
     enabled: true
     files: []
     foreground: ''
@@ -233,5 +233,5 @@ components:
   name: link_numero_parte
   layout_properties: {column: BQZFHA}
   data_bindings:
-  - {property: text, code: 'self.item[''id_numero_parte'']'}
+  - {property: text, code: 'self.item[''numero_parte'']'}
 is_package: true

@@ -92,4 +92,54 @@ db_schema:
     - name: marca_temporal
       admin_ui: {width: 200}
       type: datetime
+  numerosparte_registro_infobase:
+    title: NumerosParte_Registro_InfoBase
+    client: none
+    server: full
+    columns:
+    - name: id_renglon
+      admin_ui: {width: 200}
+      type: number
+    - name: id_registro_numero_parte
+      admin_ui: {width: 200}
+      type: number
+    - name: registro_principal
+      admin_ui: {width: 200}
+      type: bool
+    - name: registro_activo
+      admin_ui: {width: 200}
+      type: bool
+    - name: numero_parte
+      admin_ui: {width: 200}
+      type: string
+    - name: tipo
+      admin_ui: {width: 200}
+      type: string
+    - name: categoria
+      admin_ui: {width: 200}
+      type: string
+    - name: descripcion_ensel
+      admin_ui: {width: 200}
+      type: string
+    - name: revision_ensel
+      admin_ui: {width: 200}
+      type: string
+    - name: clientes
+      admin_ui: {width: 200}
+      type: simpleObject
+    - name: id_hijos
+      admin_ui: {width: 200}
+      type: simpleObject
+    - name: comentarios_renglon
+      admin_ui: {width: 200}
+      type: string
+    - name: operacion
+      admin_ui: {width: 200}
+      type: string
+    - name: id_usuario_registrador
+      admin_ui: {width: 200}
+      type: number
+    - name: marca_temporal
+      admin_ui: {width: 200}
+      type: datetime
 renamed: true

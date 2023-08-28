@@ -30,7 +30,7 @@ components:
     properties:
       role: tonal-data-grid
       columns:
-      - {id: BQZFHA, title: N° PARTE, data_key: id_numero_parte, $$hashKey: 'object:4270'}
+      - {id: BQZFHA, title: N° PARTE, data_key: numero_parte, $$hashKey: 'object:4270'}
       - {id: DMKUZC, title: AMEF, data_key: amef, $$hashKey: 'object:4389'}
       - {id: ORXBEH, title: INSTRUCCIÓN DE EMPAQUE, data_key: empaque, $$hashKey: 'object:4272'}
       - {id: ONWXBT, title: INSTRUCCIÓN INTERNA, data_key: instruccion_interna, $$hashKey: 'object:4271'}
