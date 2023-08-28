@@ -26,6 +26,14 @@ components:
   name: card_data_grid_biblioteca
   layout_properties: {grid_position: 'ZSGHDF,TWYNTJ'}
   components:
+  - type: Button
+    properties: {role: elevated-button, align: center, tooltip: '', border: '', enabled: true,
+      foreground: '', visible: true, text: ACTUALIZAR, font_size: null, font: '',
+      spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false, icon: 'fa:refresh'}
+    name: button_actualizar
+    layout_properties: {grid_position: 'IYJPUU,FDBFNC'}
+    event_bindings: {click: button_actualizar_click}
   - type: DataGrid
     properties:
       role: tonal-data-grid
@@ -65,8 +73,9 @@ components:
           background: 'theme:On Primary', bold: false, underline: false}
         name: text_box_filtro_numero_parte
         layout_properties: {column: BQZFHA}
+        event_bindings: {change: text_box_filtro_numero_parte_change}
     - type: RepeatingPanel
-      properties: {spacing_above: none, spacing_below: none, item_template: PRODUCCION_BIBLIOTECAVIRTUAL.RowTemplate1}
+      properties: {spacing_above: none, spacing_below: none, item_template: PRODUCCION_BIBLIOTECAVIRTUAL_REGISTROS.RowTemplate1}
       name: repeating_panel_biblioteca
       layout_properties: {}
 is_package: true

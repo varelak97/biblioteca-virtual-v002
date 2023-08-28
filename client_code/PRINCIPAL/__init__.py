@@ -4,10 +4,28 @@ import anvil.server
 import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
+from ..PRODUCCION_BIBLIOTECAVIRTUAL_REGISTROS import PRODUCCION_BIBLIOTECAVIRTUAL_REGISTROS
 
 class PRINCIPAL(PRINCIPALTemplate):
-  def __init__(self, **properties):
-    # Set Form properties and Data Bindings.
+  datos = {}
+  form_activo = None
+  def __init__(self, datos, **properties):
     self.init_components(**properties)
+    self.content_panel.visible = False
+    self.datos = datos
 
-    # Any code you write here will run before the form opens.
+  def actualizar_form_activo(self, datos, **event_args):
+    if datos['clave_form'] == 'PRODUCCION_BIBLIOTECAVIRTUAL_REGISTROS':
+      self.abrir_form(PRODUCCION_BIBLIOTECAVIRTUAL_REGISTROS(datos))
+
+  def abrir_form(self, form_de_interes):
+    try: #Se utiliza un try porque la primera vez que se abre el form RECUERSOS_HUMANOS no tiene ningún form hijo cargado, entonces levantará un error.
+      self.form_activo.remove_from_parent()
+    except: #no se necesita para manejar el error, pero el 'except' es obligado a estar cuando se usa un try. ¡NO BORRAR!
+      pass
+    self.form_activo = form_de_interes
+    self.add_component(self.form_activo)
+
+  def link_nav_biblioteca_virtual_click(self, **event_args):
+    self.datos['clave_form'] = "PRODUCCION_BIBLIOTECAVIRTUAL_REGISTROS"
+    self.actualizar_form_activo(self.datos)

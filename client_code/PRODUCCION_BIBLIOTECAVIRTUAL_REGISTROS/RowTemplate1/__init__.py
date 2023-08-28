@@ -4,13 +4,20 @@ import anvil.server
 import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
+from datetime import datetime
 
 class RowTemplate1(RowTemplate1Template):
   def __init__(self, **properties):
     self.init_components(**properties)
 
   def subir_archivo(self, clave, archivo):
-    pass
+    bandera = anvil.server.call(
+      'subir_archivo_a_biblioteca',
+      self.link_numero_parte.text,
+      clave,
+      archivo
+    )
+    
   
   def link_amef_click(self, **event_args):
     """This method is called when the link is clicked"""
@@ -33,8 +40,19 @@ class RowTemplate1(RowTemplate1Template):
     pass
 
   def file_loader_amef_change(self, file, **event_args):
-    """This method is called when a new file is loaded into this FileLoader"""
-    pass
+    if len(self.file_loader_amef.files) > 0:
+      self.file_loader_amef.text = f"({len(self.file_loader_amef.files)})"
+      self.parent.parent.parent.parent.raise_event(
+        'x-subir_archivo',
+        datos = {
+          'clave': 'amef',
+          'archivo': self.file_loader_amef.file,
+          'numero_parte': self.link_numero_parte.text
+        }
+      )
+    else:
+      self.file_loader_amef.text = "SUBIR"
+      
 
   def file_loader_empaque_change(self, file, **event_args):
     """This method is called when a new file is loaded into this FileLoader"""

@@ -15,8 +15,9 @@ def obtener_biblioteca_virtual():
   return items
 
 @anvil.server.callable
-def subir_archivo_a_biblioteca(id_numero_parte, clave, archivo, id_usuario_registrador, marca_temporal):
-  
+def subir_archivo_a_biblioteca(datos):
+  print(datos)
+  id_numero_parte = obtener_id_numero_parte(datos['numero_parte'])
   renglon_anterior = app_tables.produccion_bibliotecavirtual_registros.get(registro_principal=True, id_numero_parte=id_numero_parte)
   if renglon_anterior != None:
     nuevo_renglon = app_tables.produccion_bibliotecavirtual_registros.add_row(**dict(renglon_anterior))
@@ -29,9 +30,9 @@ def subir_archivo_a_biblioteca(id_numero_parte, clave, archivo, id_usuario_regis
     nuevo_renglon['id_numero_parte'] = id_numero_parte
 
   nuevo_renglon['id_renglon'] = max([r['id_renglon'] for r in app_tables.produccion_bibliotecavirtual_registros.search()]) + 1 if len(app_tables.produccion_bibliotecavirtual_registros.search()) > 0 else 1
-  nuevo_renglon[clave] = archivo
-  nuevo_renglon['id_usuario_registrador'] = id_usuario_registrador
-  nuevo_renglon['marca_temporal'] = marca_temporal
+  nuevo_renglon[datos['clave']] = datos['archivo']
+  nuevo_renglon['id_usuario_registrador'] = datos['id_usuario_erp']
+  nuevo_renglon['marca_temporal'] = datos['marca_temporal']
   
   dicc_aux = {
     "amef": "AMEF",
@@ -40,12 +41,11 @@ def subir_archivo_a_biblioteca(id_numero_parte, clave, archivo, id_usuario_regis
     "plan_control": "PLAN DE CONTROL",
     "diagrama_flujo": "DIAGRAMA DE FLUJO"
   }
-  if nuevo_renglon[clave] == None:
-    nuevo_renglon['operacion'] = f"Carga de {dicc_aux[clave]}."
+  if nuevo_renglon[datos['clave']] == None:
+    nuevo_renglon['operacion'] = f"Carga de {dicc_aux[datos['clave']]}."
   else:
-    nuevo_renglon['operacion'] = f"Actualización de {dicc_aux[clave]}."
-  return True
+    nuevo_renglon['operacion'] = f"Actualización de {dicc_aux[datos['clave']]}."
     
 @anvil.server.callable
 def obtener_id_numero_parte(numero_parte):
-  id_numero_parte = app_tables.numero
+  return app_tables.numerosparte_registro_infobase.get(numero_parte=numero_parte, registro_principal=True)['id_registro_numero_parte']

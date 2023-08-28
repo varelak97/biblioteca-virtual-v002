@@ -3,7 +3,7 @@ services:
 - source: /runtime/services/tables.yml
   client_config: {}
   server_config: {}
-startup: {type: form, module: PRODUCCION_BIBLIOTECAVIRTUAL}
+startup: {type: form, module: INICIO}
 package_name: PRODUCCION_V002
 allow_embedding: false
 name: PRODUCCION V002
@@ -138,6 +138,100 @@ db_schema:
       type: string
     - name: id_usuario_registrador
       admin_ui: {width: 200}
+      type: number
+    - name: marca_temporal
+      admin_ui: {width: 200}
+      type: datetime
+  sistemas_usuarios_erp_registro:
+    title: Sistemas_Usuarios_ERP_Registro
+    client: none
+    server: full
+    columns:
+    - name: id_renglon
+      admin_ui: {width: 200}
+      type: number
+    - name: id_registro_usuario
+      admin_ui: {width: 200}
+      type: number
+    - name: registro_principal
+      admin_ui: {width: 200}
+      type: bool
+    - name: id_registro_empleado
+      admin_ui: {width: 200}
+      type: number
+    - name: password
+      admin_ui: {width: 200}
+      type: string
+    - name: password_encriptado
+      admin_ui: {width: 200}
+      type: string
+    - name: usuario_activo
+      admin_ui: {width: 200}
+      type: bool
+    - name: super_usuario_erp
+      admin_ui: {width: 200}
+      type: bool
+    - name: modulos_y_secciones
+      admin_ui: {width: 200}
+      type: simpleObject
+    - name: comentarios_renglon
+      admin_ui: {width: 200}
+      type: string
+    - name: operacion
+      admin_ui: {width: 200}
+      type: string
+    - name: id_usuario_registrador
+      admin_ui: {width: 200}
+      type: number
+    - name: marca_temporal
+      admin_ui: {width: 200}
+      type: datetime
+  rh_empleados_infobase:
+    title: RH_Empleados_InfoBase
+    client: none
+    server: full
+    columns:
+    - name: id_renglon
+      admin_ui: {width: 91}
+      type: number
+    - name: id_registro_empleado
+      admin_ui: {width: 167}
+      type: number
+    - name: registro_principal
+      admin_ui: {width: 136}
+      type: bool
+    - name: numero_empleado
+      admin_ui: {width: 146}
+      type: number
+    - name: nombre
+      admin_ui: {width: 118}
+      type: string
+    - name: primer_apellido
+      admin_ui: {width: 124}
+      type: string
+    - name: segundo_apellido
+      admin_ui: {width: 147}
+      type: string
+    - name: nombre_completo
+      admin_ui: {width: 200}
+      type: string
+    - name: empleado_activo
+      admin_ui: {width: 135}
+      type: bool
+    - name: email_laboral
+      admin_ui: {width: 200}
+      type: string
+    - name: operacion
+      admin_ui: {width: 116}
+      type: string
+    - name: usuario_erp
+      admin_ui: {width: 99}
+      type: bool
+    - name: comentarios_renglon
+      admin_ui: {width: 200}
+      type: string
+    - name: id_usuario_registrador
+      admin_ui: {width: 171}
       type: number
     - name: marca_temporal
       admin_ui: {width: 200}
