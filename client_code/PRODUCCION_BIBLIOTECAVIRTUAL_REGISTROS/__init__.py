@@ -15,10 +15,8 @@ class PRODUCCION_BIBLIOTECAVIRTUAL_REGISTROS(PRODUCCION_BIBLIOTECAVIRTUAL_REGIST
   def __init__(self, datos, **properties):
     self.init_components(**properties)
     self.datos = datos
-
     self.set_event_handler('x-subir_archivo', self.subir_archivo)
     self.set_event_handler('x-visualizar_archivo', self.visualizar_archivo)
-    
     self.button_actualizar_click()
 
   def subir_archivo(self, datos, **event_args):
@@ -38,7 +36,7 @@ class PRODUCCION_BIBLIOTECAVIRTUAL_REGISTROS(PRODUCCION_BIBLIOTECAVIRTUAL_REGIST
     )
   def button_actualizar_click(self, **event_args):
     self.datos['marca_temporal'] = datetime.now()
-    self.biblioteca = list(anvil.server.call('obtener_biblioteca_virtual',self.datos))
+    self.biblioteca = list(anvil.server.call_s('obtener_biblioteca_virtual',self.datos))
     self.biblioteca.sort(key=lambda d:d['numero_parte'])
     self.text_box_filtro_numero_parte_change()
 

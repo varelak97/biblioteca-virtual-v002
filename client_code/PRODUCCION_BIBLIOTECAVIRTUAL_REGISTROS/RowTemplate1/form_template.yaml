@@ -1,6 +1,6 @@
 container:
   type: DataRowPanel
-  event_bindings: {show: form_show}
+  event_bindings: {}
 components:
 - type: Link
   properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
@@ -20,6 +20,16 @@ components:
   data_bindings:
   - {property: visible, code: 'bool(self.item[''amef''])'}
   event_bindings: {click: link_amef_click}
+- type: Button
+  properties: {role: elevated-button, align: center, tooltip: '', border: '', enabled: true,
+    foreground: '', visible: true, text: '', font_size: null, font: '', spacing_above: small,
+    icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+    underline: false, icon: 'fa:cloud-upload'}
+  name: button_amef
+  layout_properties: {column: DMKUZC}
+  data_bindings:
+  - {property: visible, code: 'not bool(self.item[''amef''])'}
+  event_bindings: {click: button_amef_click}
 - type: FileLoader
   properties:
     role: elevated-button
@@ -110,6 +120,16 @@ components:
   data_bindings:
   - {property: visible, code: 'bool(self.item[''diagrama_flujo''])'}
   event_bindings: {click: link_diagrama_flujo_click}
+- type: Button
+  properties: {role: elevated-button, align: center, tooltip: '', border: '', enabled: true,
+    foreground: '', visible: true, text: '', font_size: null, font: '', spacing_above: small,
+    icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+    underline: false, icon: 'fa:cloud-upload'}
+  name: button_empaque
+  layout_properties: {column: ORXBEH}
+  data_bindings:
+  - {property: visible, code: 'not bool(self.item[''empaque''])'}
+  event_bindings: {click: button_empaque_click}
 - type: FileLoader
   properties:
     role: elevated-button
@@ -140,6 +160,16 @@ components:
   data_bindings:
   - {property: tag, code: '''empaque'''}
   event_bindings: {change: file_loader_empaque_change}
+- type: Button
+  properties: {role: elevated-button, align: center, tooltip: '', border: '', enabled: true,
+    foreground: '', visible: true, text: '', font_size: null, font: '', spacing_above: small,
+    icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+    underline: false, icon: 'fa:cloud-upload'}
+  name: button_instruccion_interna
+  layout_properties: {column: ONWXBT}
+  data_bindings:
+  - {property: visible, code: 'not bool(self.item[''instruccion_interna''])'}
+  event_bindings: {click: button_instruccion_interna_click}
 - type: FileLoader
   properties:
     role: elevated-button
@@ -170,6 +200,16 @@ components:
   data_bindings:
   - {property: tag, code: '''instruccion_interna'''}
   event_bindings: {change: file_loader_instruccion_interna_change}
+- type: Button
+  properties: {role: elevated-button, align: center, tooltip: '', border: '', enabled: true,
+    foreground: '', visible: true, text: '', font_size: null, font: '', spacing_above: small,
+    icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+    underline: false, icon: 'fa:cloud-upload'}
+  name: button_plan_control
+  layout_properties: {column: JFTPTI}
+  data_bindings:
+  - {property: visible, code: 'not bool(self.item[''plan_control''])'}
+  event_bindings: {click: button_plan_control_click}
 - type: FileLoader
   properties:
     role: elevated-button
@@ -200,6 +240,16 @@ components:
   data_bindings:
   - {property: tag, code: '''plan_control'''}
   event_bindings: {change: file_loader_plan_control_change}
+- type: Button
+  properties: {role: elevated-button, align: center, tooltip: '', border: '', enabled: true,
+    foreground: '', visible: true, text: '', font_size: null, font: '', spacing_above: small,
+    icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+    underline: false, icon: 'fa:cloud-upload'}
+  name: button_diagrama_flujo
+  layout_properties: {column: BTJQKJ}
+  data_bindings:
+  - {property: visible, code: 'not bool(self.item[''diagrama_flujo''])'}
+  event_bindings: {click: button_diagrama_flujo_click}
 - type: FileLoader
   properties:
     role: elevated-button
@@ -230,11 +280,10 @@ components:
   data_bindings:
   - {property: tag, code: '''diagrama_flujo'''}
   event_bindings: {change: file_loader_diagrama_flujo_change}
-- type: Link
+- type: Label
   properties: {}
-  name: link_numero_parte
+  name: label_numero_parte
   layout_properties: {column: BQZFHA}
   data_bindings:
   - {property: text, code: 'self.item[''numero_parte'']'}
-  event_bindings: {click: link_numero_parte_click}
 is_package: true
