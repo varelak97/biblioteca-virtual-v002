@@ -7,8 +7,12 @@ from anvil.tables import app_tables
 from datetime import datetime
 
 class RowTemplate1(RowTemplate1Template):
+  id_usuario_erp = None
+  responsables_documentos = []
+  
   def __init__(self, **properties):
     self.init_components(**properties)
+        
   
   def cambio_file_loader(self, file_loader):
     if len(file_loader.files) > 0:
@@ -62,6 +66,48 @@ class RowTemplate1(RowTemplate1Template):
 
   def link_diagrama_flujo_click(self, **event_args):
     self.ver_documento('diagrama_flujo')
+
+  def form_show(self, **event_args):
+    self.id_usuario_erp = self.parent.parent.parent.parent.datos['id_usuario_erp']
+    self.responsables_documentos = anvil.server.call('responsables_documentos')
+    """
+    dicc_aux_tipos_documentos = {
+      "amef": self.file_loader_amef,
+      "empaque": self.file_loader_empaque,
+      "instruccion_interna": self.file_loader_instruccion_interna,
+      "plan_control": self.file_loader_plan_control,
+      "diagrama_flujo": self.file_loader_diagrama_flujo
+    }
+    for key in dicc_aux_tipos_documentos.keys():
+      if id_usuario_erp in responsables_documentos[key]:
+        dicc_aux_tipos_documentos[key].visible = True
+    """
+  
+  def link_numero_parte_click(self, **event_args):
+    botones = []
+    if not self.link_amef.visible and id_usuario_erp in responsables_documentos['amef']:
+      botones.append(("SUBIR AMEF", "SUBIR AMEF"))
+    if not self.link_empaque.visible and id_usuario_erp in responsables_documentos['empaque']:
+      botones.append(("SUBIR INSTRUCCIONES DE EMPAQUE", "SUBIR INSTRUCCIONES DE EMPAQUE"))
+    if not self.link_instruccion_interna.visible and id_usuario_erp in responsables_documentos['instruccion_interna']:
+      botones.append(("SUBIR INSTRUCCIÓN INTERNA", "SUBIR INSTRUCCIÓN INTERNA"))
+    if not self.link_plan_control.visible and id_usuario_erp in responsables_documentos['plan_control']:
+      botones.append(("SUBIR PLAN DE CONTROL", "SUBIR PLAN DE CONTROL"))
+    if not self.link_diagrama_flujo.visible and id_usuario_erp in responsables_documentos['diagrama_flujo']:
+      botones.append(("SUBIR DIAGRAMA DE FLUJO", "SUBIR DIAGRAMA DE FLUJO"))
+    if len(botones) == 0:
+      Notification(f"No hay opciones disponibles para {self.link_numero_parte.text}").show()
+    else:
+      respuesta = alert(
+        content="Elige una opcion:",
+        title=f"{self.link_numero_parte.text}",
+        buttons = botones
+      )
+      if respuesta != None:
+        if respuesta == "SUBIR AMEF":
+          
+
+
 
   
 

@@ -71,3 +71,7 @@ def obtener_documento_biblioteca_virtual(datos):
   print(id_numero_parte)
   print(datos['clave'])
   return app_tables.produccion_bibliotecavirtual_registros.get(registro_principal=True, id_numero_parte=id_numero_parte)[datos['clave']]
+
+@anvil.server.callable
+def responsables_documentos():
+  return dict(app_tables.produccion_bibliotecavirtual_equipotrabajo.get(registro_principal=True))
