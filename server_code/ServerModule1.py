@@ -14,7 +14,7 @@ dicc_aux_tipos_documentos = {
 @anvil.server.callable
 def obtener_biblioteca_virtual(datos):
   datos['id_usuario_erp'] = 0 #Operación atribuíble a ERP aunque es accionada por un usuario.
-  ids_numeros_parte_ensel = [renglon['id_registro_numero_parte'] for renglon in app_tables.numerosparte_registro_infobase.search(registro_principal=True, tipo='FACTURABLE')]
+  ids_numeros_parte_ensel = [renglon['id_registro_numero_parte'] for renglon in app_tables.numerosparte_registro_infobase.search(registro_principal=True)]
   ids_numeros_parte_biblioteca = [renglon['id_numero_parte'] for renglon in app_tables.produccion_bibliotecavirtual_registros.search(registro_principal=True)]
   for id_numero_parte in ids_numeros_parte_ensel:
     if id_numero_parte not in ids_numeros_parte_biblioteca:
