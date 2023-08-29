@@ -14,11 +14,14 @@ dicc_aux_tipos_documentos = {
 @anvil.server.callable
 def obtener_biblioteca_virtual(datos):
   datos['id_usuario_erp'] = 0 #Operación atribuíble a ERP aunque es accionada por un usuario.
+  print(datos)
   ids_numeros_parte_ensel = [renglon['id_registro_numero_parte'] for renglon in app_tables.numerosparte_registro_infobase.search(registro_principal=True, categoria='FACTURABLE')]
+  print(ids_numeros_parte_ensel)
   ids_numeros_parte_biblioteca = [renglon['id_numero_parte'] for renglon in app_tables.produccion_bibliotecavirtual_registros.search(registro_principal=True)]
+  print(ids_numeros_parte_biblioteca)
   for id_numero_parte in ids_numeros_parte_ensel:
     if id_numero_parte not in ids_numeros_parte_biblioteca:
-      app_tables.produccion_bibliotecavirtual_registros.add_row(
+      nuevo_renglon = app_tables.produccion_bibliotecavirtual_registros.add_row(
         id_renglon = max([renglon['id_renglon'] for renglon in app_tables.produccion_bibliotecavirtual_registros.search()]) + 1 if len(app_tables.produccion_bibliotecavirtual_registros.search()) > 0 else 1,
         id_registro_entrada = max([renglon['id_registro_entrada'] for renglon in app_tables.produccion_bibliotecavirtual_registros.search(registro_principal=True)]) + 1 if len(app_tables.produccion_bibliotecavirtual_registros.search()) > 0 else 1,
         registro_principal=True,
@@ -26,6 +29,7 @@ def obtener_biblioteca_virtual(datos):
         id_usuario_registrador=datos['id_usario_erp'],
         marca_temporal=datos['marca_temporal']
       )
+    print(dict(nuevo_renglon))
   
   dicc_numeros_parte = {str(renglon['id_registro_numero_parte']): renglon['numero_parte'] for renglon in app_tables.numerosparte_registro_infobase.search(registro_principal = True)}
   dicc_biblioteca = app_tables.produccion_bibliotecavirtual_registros.search(registro_principal=True)
