@@ -5,6 +5,7 @@ import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
 from datetime import datetime
+from ..PRODUCCION_BIBLIOTECAVIRTUAL_VISORARCHIVOS import PRODUCCION_BIBLIOTECAVIRTUAL_VISORARCHIVOS
 
 
 class PRODUCCION_BIBLIOTECAVIRTUAL_REGISTROS(PRODUCCION_BIBLIOTECAVIRTUAL_REGISTROSTemplate):
@@ -17,6 +18,7 @@ class PRODUCCION_BIBLIOTECAVIRTUAL_REGISTROS(PRODUCCION_BIBLIOTECAVIRTUAL_REGIST
 
     self.set_event_handler('x-subir_archivo', self.subir_archivo)
     self.set_event_handler('x-visualizar_archivo', self.visualizar_archivo)
+    
     self.button_actualizar_click()
 
   def subir_archivo(self, datos, **event_args):
@@ -28,13 +30,14 @@ class PRODUCCION_BIBLIOTECAVIRTUAL_REGISTROS(PRODUCCION_BIBLIOTECAVIRTUAL_REGIST
   def visualizar_archivo(self, datos, **event_args):
     self.datos.update(**datos)
     alert(
-      PRODUCCION_BIBLIOTECAVIRTUAL_REGISTROS(self.datos),
+      PRODUCCION_BIBLIOTECAVIRTUAL_VISORARCHIVOS(self.datos),
       title = "VISOR DE DOCUMENTOS",
       buttons = [("CERRAR", True)],
       large = True,
       dismissible=False
     )
   def button_actualizar_click(self, **event_args):
+    self.datos['marca_temporal'] = datetime.now()
     self.biblioteca = list(anvil.server.call('obtener_biblioteca_virtual',self.datos))
     self.biblioteca.sort(key=lambda d:d['numero_parte'])
     self.text_box_filtro_numero_parte_change()

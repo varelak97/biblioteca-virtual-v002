@@ -6,7 +6,6 @@ import anvil.tables.query as q
 from anvil.tables import app_tables
 from anvil.js.window import jQuery
 from anvil.js import get_dom_node
-from ..PRODUCCION_BIBLIOTECAVIRTUAL_REGISTROS import PRODUCCION_BIBLIOTECAVIRTUAL_REGISTROS
 
 class PRODUCCION_BIBLIOTECAVIRTUAL_VISORARCHIVOS(PRODUCCION_BIBLIOTECAVIRTUAL_VISORARCHIVOSTemplate):
   iframe = None
@@ -26,6 +25,6 @@ class PRODUCCION_BIBLIOTECAVIRTUAL_VISORARCHIVOS(PRODUCCION_BIBLIOTECAVIRTUAL_VI
     #self.label_descripcion.text =
     archivo = anvil.server.call('obtener_documento_biblioteca_virtual', self.datos)
     url = archivo.get_url(False)
-    self.iframe = jQuery("<iframe width='100%' height='800px'>").attr("src",f"https://drive.google.com/viewerng/viewer?url='{url}'&nodl=1&embedded=true")
-    self.iframe.appendTo(get_dom_node(self.column_panel_visor_app_google))
+    self.iframe = jQuery("<object width='100%' height='800px'>").attr("data",f"{url}")
+    self.iframe.appendTo(get_dom_node(self.column_panel_visor_documento))
     # Any code you write here will run before the form opens.
