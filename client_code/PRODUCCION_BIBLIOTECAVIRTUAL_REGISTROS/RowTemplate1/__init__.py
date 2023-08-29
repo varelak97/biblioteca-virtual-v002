@@ -9,36 +9,7 @@ from datetime import datetime
 class RowTemplate1(RowTemplate1Template):
   def __init__(self, **properties):
     self.init_components(**properties)
-
-  def subir_archivo(self, clave, archivo):
-    bandera = anvil.server.call(
-      'subir_archivo_a_biblioteca',
-      self.link_numero_parte.text,
-      clave,
-      archivo
-    )
-    
   
-  def link_amef_click(self, **event_args):
-    """This method is called when the link is clicked"""
-    pass
-
-  def link_empaque_click(self, **event_args):
-    """This method is called when the link is clicked"""
-    pass
-
-  def link_instruccion_interna_click(self, **event_args):
-    """This method is called when the link is clicked"""
-    pass
-
-  def link_plan_control_click(self, **event_args):
-    """This method is called when the link is clicked"""
-    pass
-
-  def link_diagrama_flujo_click(self, **event_args):
-    """This method is called when the link is clicked"""
-    pass
-
   def cambio_file_loader(self, file_loader):
     if len(file_loader.files) > 0:
       file_loader.text = f"({len(file_loader.files)})"
@@ -53,6 +24,15 @@ class RowTemplate1(RowTemplate1Template):
     else:
       file_loader.text = "SUBIR"
 
+  def ver_documento(self, clave):
+    self.parent.parent.parent.parent.raise_event(
+        'x-visualizar_archivo',
+        datos = {
+          'clave': clave,
+          'numero_parte': self.link_numero_parte.text
+        }
+    )
+    
   def file_loader_amef_change(self, file, **event_args):
     self.cambio_file_loader(self.file_loader_amef)
 
@@ -67,6 +47,23 @@ class RowTemplate1(RowTemplate1Template):
 
   def file_loader_diagrama_flujo_change(self, file, **event_args):
     self.cambio_file_loader(self.file_loader_diagrama_flujo)
+  
+  def link_amef_click(self, **event_args):
+    self.ver_documento('amef')
+
+  def link_empaque_click(self, **event_args):
+    self.ver_documento('empaque')
+
+  def link_instruccion_interna_click(self, **event_args):
+    self.ver_documento('instruccion_interna')
+
+  def link_plan_control_click(self, **event_args):
+    self.ver_documento('plan_control')
+
+  def link_diagrama_flujo_click(self, **event_args):
+    self.ver_documento('diagrama_flujo')
+
+  
 
 
 
