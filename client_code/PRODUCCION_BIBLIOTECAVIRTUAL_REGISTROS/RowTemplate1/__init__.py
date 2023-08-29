@@ -54,35 +54,19 @@ class RowTemplate1(RowTemplate1Template):
       file_loader.text = "SUBIR"
 
   def file_loader_amef_change(self, file, **event_args):
-    if len(self.file_loader_amef.files) > 0:
-      self.file_loader_amef.text = f"({len(self.file_loader_amef.files)})"
-      self.parent.parent.parent.parent.raise_event(
-        'x-subir_archivo',
-        datos = {
-          'clave': 'amef',
-          'archivo': self.file_loader_amef.file,
-          'numero_parte': self.link_numero_parte.text
-        }
-      )
-    else:
-      self.file_loader_amef.text = "SUBIR"
-      
+    self.cambio_file_loader(self.file_loader_amef)
 
   def file_loader_empaque_change(self, file, **event_args):
-    """This method is called when a new file is loaded into this FileLoader"""
-    pass
+    self.cambio_file_loader(self.file_loader_empaque)
 
   def file_loader_instruccion_interna_change(self, file, **event_args):
-    """This method is called when a new file is loaded into this FileLoader"""
-    pass
+    self.cambio_file_loader(self.file_loader_instruccion_interna)
 
   def file_loader_plan_control_change(self, file, **event_args):
-    """This method is called when a new file is loaded into this FileLoader"""
-    pass
+    self.cambio_file_loader(self.file_loader_plan_control)
 
   def file_loader_diagrama_flujo_change(self, file, **event_args):
-    """This method is called when a new file is loaded into this FileLoader"""
-    pass
+    self.cambio_file_loader(self.file_loader_diagrama_flujo)
 
 
 
