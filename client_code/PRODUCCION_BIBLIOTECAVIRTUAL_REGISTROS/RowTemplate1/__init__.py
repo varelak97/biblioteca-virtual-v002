@@ -52,13 +52,13 @@ class RowTemplate1(RowTemplate1Template):
     else:
       dicc_aux_tipos_documentos = {
         "amef": "AMEF",
-        "empaque": "EMPAQUE",
+        "empaque": "INSTRUCCIÓN DE EMPAQUE",
         "instruccion_interna": "INSTRUCCIÓN INTERNA",
         "plan_control": "PLAN DE CONTROL",
         "diagrama_flujo": "DIAGRAMA DE FLUJO"
       }
       Notification(
-        message = f'Usuario no autorizado para carga de documentos del tipo "{dicc_aux_tipos_documentos[file_loader.tag]}"',
+        message = f'No cuentas con autorización para carga de documentos del tipo "{dicc_aux_tipos_documentos[file_loader.tag]}"',
         title="ACCIÓN DENEGADA",
         style="danger",
         timeout=3

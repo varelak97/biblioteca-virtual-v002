@@ -12,6 +12,21 @@ dicc_aux_tipos_documentos = {
   }
 
 @anvil.server.callable
+def aux(tabla):
+  for item in tabla:
+    app_tables.numerosparte_registro_infobase.add_row(
+      id_renglon=max([renglon['id_renglon'] for renglon in app_tables.numerosparte_registro_infobase.search()]) + 1 if len(app_tables.numerosparte_registro_infobase.search()) > 0 else 1,
+      id_registro_numero_parte=max([renglon['id_registro_numero_parte'] for renglon in app_tables.numerosparte_registro_infobase.search(registro_principal=True)]) + 1 if len(app_tables.numerosparte_registro_infobase.search()) > 0 else 1,
+      registro_principal=True,
+      registro_activo=True,
+      numero_parte = item['numero_parte'],
+      tipo=item['tipo'],
+      categoria=item['categoria'],
+      descripcion_ensel=item['descripcion_ensel'],
+      clientes=item['clientes']
+    )
+  
+@anvil.server.callable
 def obtener_biblioteca_virtual(datos):
   datos['id_usuario_erp'] = 0 #Operación atribuíble a ERP aunque es accionada por un usuario.
   ids_numeros_parte_ensel = [renglon['id_registro_numero_parte'] for renglon in app_tables.numerosparte_registro_infobase.search(registro_principal=True)]

@@ -12,7 +12,8 @@ class PRODUCCION_BIBLIOTECAVIRTUAL_VISORARCHIVOS(PRODUCCION_BIBLIOTECAVIRTUAL_VI
   datos = {}
   def __init__(self, datos, **properties):
     self.init_components(**properties)
-    self.datos = datos
+    self.datos = dato
+    
     dicc_aux_tipos_documentos = {
       "amef": "AMEF",
       "empaque": "INSTRUCCIÓN DE EMPAQUE",
@@ -22,9 +23,10 @@ class PRODUCCION_BIBLIOTECAVIRTUAL_VISORARCHIVOS(PRODUCCION_BIBLIOTECAVIRTUAL_VI
     }
     self.label_tipo_documento.text = dicc_aux_tipos_documentos[self.datos['clave']]
     self.label_numero_parte.text = self.datos['numero_parte']
-    #self.label_descripcion.text =
+    
+    
     archivo = anvil.server.call('obtener_documento_biblioteca_virtual', self.datos)
     url = archivo.get_url(False)
-    self.iframe = jQuery("<object width='100%' height='800px'>").attr("data",f"{url}")
+    self.iframe = jQuery("<object width='100%' height='800px'>").attr("data",f"{url}#toolbar=0")
     self.iframe.appendTo(get_dom_node(self.column_panel_visor_documento))
     # Any code you write here will run before the form opens.
