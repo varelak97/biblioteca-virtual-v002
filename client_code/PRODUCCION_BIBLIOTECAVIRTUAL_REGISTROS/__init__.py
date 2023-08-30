@@ -36,7 +36,7 @@ class PRODUCCION_BIBLIOTECAVIRTUAL_REGISTROS(PRODUCCION_BIBLIOTECAVIRTUAL_REGIST
     )
   def button_actualizar_click(self, **event_args):
     self.datos['marca_temporal'] = datetime.now()
-    self.biblioteca = list(anvil.server.call_s('obtener_biblioteca_virtual',self.datos))
+    self.biblioteca = list(anvil.server.call('obtener_biblioteca_virtual',self.datos))
     self.biblioteca.sort(key=lambda d:d['numero_parte'])
     self.text_box_filtro_numero_parte_change()
 
