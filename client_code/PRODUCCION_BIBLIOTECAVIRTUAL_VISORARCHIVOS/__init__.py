@@ -12,7 +12,7 @@ class PRODUCCION_BIBLIOTECAVIRTUAL_VISORARCHIVOS(PRODUCCION_BIBLIOTECAVIRTUAL_VI
   datos = {}
   def __init__(self, datos, **properties):
     self.init_components(**properties)
-    self.datos = dato
+    self.datos = datos
     
     dicc_aux_tipos_documentos = {
       "amef": "AMEF",
@@ -24,7 +24,12 @@ class PRODUCCION_BIBLIOTECAVIRTUAL_VISORARCHIVOS(PRODUCCION_BIBLIOTECAVIRTUAL_VI
     self.label_tipo_documento.text = dicc_aux_tipos_documentos[self.datos['clave']]
     self.label_numero_parte.text = self.datos['numero_parte']
     
-    
+    responsables_documentos = anvil.server.call('responsables_documentos')
+    for key in dicc_aux_tipos_documentos.keys():
+      if self.label_tipo_documento.text == dicc_aux_tipos_documentos[key]:
+        if datos['id_usuario_erp'] in responsables_documentos[key]:
+          self.file_loader_actualizar_documento.visible = True
+        
     archivo = anvil.server.call('obtener_documento_biblioteca_virtual', self.datos)
     url = archivo.get_url(False)
     self.iframe = jQuery("<object width='100%' height='800px'>").attr("data",f"{url}#toolbar=0")
