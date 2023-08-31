@@ -7,9 +7,9 @@ services:
   client_config: {}
   server_config: {}
 startup: {type: form, module: INICIO}
-package_name: PRODUCCION_V002
+package_name: BIBLIOTECA_VIRTUAL_V002
 allow_embedding: false
-name: PRODUCCION V002
+name: BIBLIOTECA VIRTUAL V002
 runtime_options: {version: 2, client_version: '3', server_version: python3-full, server_spec: null}
 startup_form: null
 db_schema:

@@ -75,7 +75,7 @@ components:
         layout_properties: {column: BQZFHA}
         event_bindings: {change: text_box_filtro_numero_parte_change}
     - type: RepeatingPanel
-      properties: {spacing_above: none, spacing_below: none, item_template: PRODUCCION_BIBLIOTECAVIRTUAL_REGISTROS.RowTemplate1}
+      properties: {spacing_above: none, spacing_below: none, item_template: BIBLIOTECAVIRTUAL_PRODUCCION_REGISTROS.RowTemplate1}
       name: repeating_panel_biblioteca
       layout_properties: {}
 is_package: true

@@ -1,14 +1,14 @@
-from ._anvil_designer import PRODUCCION_BIBLIOTECAVIRTUAL_REGISTROSTemplate
+from ._anvil_designer import BIBLIOTECAVIRTUAL_PRODUCCION_REGISTROSTemplate
 from anvil import *
 import anvil.server
 import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
 from datetime import datetime
-from ..PRODUCCION_BIBLIOTECAVIRTUAL_VISORARCHIVOS import PRODUCCION_BIBLIOTECAVIRTUAL_VISORARCHIVOS
+from ..BIBLIOTECAVIRTUAL_PRODUCCION_VISORARCHIVOS import BIBLIOTECAVIRTUAL_PRODUCCION_VISORARCHIVOS
 
 
-class PRODUCCION_BIBLIOTECAVIRTUAL_REGISTROS(PRODUCCION_BIBLIOTECAVIRTUAL_REGISTROSTemplate):
+class BIBLIOTECAVIRTUAL_PRODUCCION_REGISTROS(BIBLIOTECAVIRTUAL_PRODUCCION_REGISTROSTemplate):
   datos = {}
   biblioteca = []
   
@@ -28,7 +28,7 @@ class PRODUCCION_BIBLIOTECAVIRTUAL_REGISTROS(PRODUCCION_BIBLIOTECAVIRTUAL_REGIST
   def visualizar_archivo(self, datos, **event_args):
     self.datos.update(**datos)
     alert(
-      PRODUCCION_BIBLIOTECAVIRTUAL_VISORARCHIVOS(self.datos),
+      BIBLIOTECAVIRTUAL_PRODUCCION_VISORARCHIVOS(self.datos),
       title = "VISOR DE DOCUMENTOS",
       buttons = [("CERRAR", True)],
       large = True,

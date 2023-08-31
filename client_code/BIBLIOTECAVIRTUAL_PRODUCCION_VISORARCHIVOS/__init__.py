@@ -1,4 +1,4 @@
-from ._anvil_designer import PRODUCCION_BIBLIOTECAVIRTUAL_VISORARCHIVOSTemplate
+from ._anvil_designer import BIBLIOTECAVIRTUAL_PRODUCCION_VISORARCHIVOSTemplate
 from anvil import *
 import anvil.server
 import anvil.tables as tables
@@ -8,7 +8,7 @@ from anvil.js.window import jQuery
 from anvil.js import get_dom_node
 from functools import partial
 
-class PRODUCCION_BIBLIOTECAVIRTUAL_VISORARCHIVOS(PRODUCCION_BIBLIOTECAVIRTUAL_VISORARCHIVOSTemplate):
+class BIBLIOTECAVIRTUAL_PRODUCCION_VISORARCHIVOS(BIBLIOTECAVIRTUAL_PRODUCCION_VISORARCHIVOSTemplate):
   iframe = None
   datos = {}
   def __init__(self, datos, **properties):

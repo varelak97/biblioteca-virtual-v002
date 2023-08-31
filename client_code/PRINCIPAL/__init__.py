@@ -4,7 +4,7 @@ import anvil.server
 import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
-from ..PRODUCCION_BIBLIOTECAVIRTUAL_REGISTROS import PRODUCCION_BIBLIOTECAVIRTUAL_REGISTROS
+from ..BIBLIOTECAVIRTUAL_PRODUCCION_REGISTROS import BIBLIOTECAVIRTUAL_PRODUCCION_REGISTROS
 
 class PRINCIPAL(PRINCIPALTemplate):
   datos = {}
@@ -15,8 +15,8 @@ class PRINCIPAL(PRINCIPALTemplate):
     self.datos = datos
 
   def actualizar_form_activo(self, datos, **event_args):
-    if datos['clave_form'] == 'PRODUCCION_BIBLIOTECAVIRTUAL_REGISTROS':
-      self.abrir_form(PRODUCCION_BIBLIOTECAVIRTUAL_REGISTROS(datos))
+    if datos['clave_form'] == 'BIBLIOTECAVIRTUAL_PRODUCCION_REGISTROS':
+      self.abrir_form(BIBLIOTECAVIRTUAL_PRODUCCION_REGISTROS(datos))
 
   def abrir_form(self, form_de_interes):
     try: #Se utiliza un try porque la primera vez que se abre el form RECUERSOS_HUMANOS no tiene ningún form hijo cargado, entonces levantará un error.
@@ -27,5 +27,5 @@ class PRINCIPAL(PRINCIPALTemplate):
     self.add_component(self.form_activo)
 
   def link_nav_biblioteca_virtual_click(self, **event_args):
-    self.datos['clave_form'] = "PRODUCCION_BIBLIOTECAVIRTUAL_REGISTROS"
+    self.datos['clave_form'] = "BIBLIOTECAVIRTUAL_PRODUCCION_REGISTROS"
     self.actualizar_form_activo(self.datos)

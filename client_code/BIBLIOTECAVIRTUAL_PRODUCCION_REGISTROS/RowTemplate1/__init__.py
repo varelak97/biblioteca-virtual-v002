@@ -9,7 +9,6 @@ from anvil_extras import augment
 
 
 class RowTemplate1(RowTemplate1Template):
-  
   def __init__(self, **properties):
     self.init_components(**properties)
   
