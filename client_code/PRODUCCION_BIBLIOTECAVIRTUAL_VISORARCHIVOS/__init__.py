@@ -6,6 +6,7 @@ import anvil.tables.query as q
 from anvil.tables import app_tables
 from anvil.js.window import jQuery
 from anvil.js import get_dom_node
+from functools import partial
 
 class PRODUCCION_BIBLIOTECAVIRTUAL_VISORARCHIVOS(PRODUCCION_BIBLIOTECAVIRTUAL_VISORARCHIVOSTemplate):
   iframe = None
@@ -33,5 +34,12 @@ class PRODUCCION_BIBLIOTECAVIRTUAL_VISORARCHIVOS(PRODUCCION_BIBLIOTECAVIRTUAL_VI
     archivo = anvil.server.call('obtener_documento_biblioteca_virtual', self.datos)
     url = archivo.get_url(False)
     self.iframe = jQuery("<object width='100%' height='800px'>").attr("data",f"{url}#toolbar=0")
-    self.iframe.appendTo(get_dom_node(self.column_panel_visor_documento))
-    # Any code you write here will run before the form opens.
+    #self.iframe.appendTo(get_dom_node(self.column_panel_visor_documento))
+    self.iframe
+    dom_node = get_dom_node(self.column_panel_visor_documento)
+    dom_node.addEventListener('contextmenu',partial(self.right_click, sender=self.column_panel_visor_documento))
+    self.iframe.appendTo(dom_node)
+    
+  def right_click(self, e, sender):
+    e.preventDefault() # stop the default context menu
+    alert('right click')
