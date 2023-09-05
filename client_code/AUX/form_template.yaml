@@ -8,66 +8,80 @@ components:
     spacing_below: small, italic: false, background: '', bold: false, underline: false,
     icon: ''}
   name: label_1
-  layout_properties: {grid_position: 'KLDCLE,DCJIVD QFOVYU,ZCVGZP'}
+  layout_properties: {grid_position: 'KLDCLE,DCJIVD QFOVYU,ZCVGZP', full_width_row: true}
 - type: TextArea
-  properties: {}
+  properties: {role: null, align: left, height: '', tooltip: '', placeholder: '',
+    border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+    auto_expand: false, font: '', spacing_above: small, spacing_below: small, italic: false,
+    background: '', bold: false, underline: false}
   name: text_area_1
-  layout_properties: {grid_position: 'KLDCLE,DCJIVD XIJFAI,WFAHIO'}
+  layout_properties: {grid_position: 'KLDCLE,DCJIVD XIJFAI,WFAHIO', full_width_row: true}
 - type: Label
   properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
     text: CATEGORÍA, font_size: null, font: '', spacing_above: small, icon_align: left,
     spacing_below: small, italic: false, background: '', bold: false, underline: false,
     icon: ''}
   name: label_2
-  layout_properties: {grid_position: 'KLDCLE,PNMTUG XVPOGK,MPRALG'}
+  layout_properties: {grid_position: 'KLDCLE,PNMTUG XVPOGK,MPRALG', full_width_row: true}
 - type: TextArea
   properties: {}
   name: text_area_2
-  layout_properties: {grid_position: 'KLDCLE,PNMTUG JEEHOK,GGKGQI'}
+  layout_properties: {grid_position: 'KLDCLE,PNMTUG JEEHOK,GGKGQI', full_width_row: true}
 - type: Label
   properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
     text: TIPO, font_size: null, font: '', spacing_above: small, icon_align: left,
     spacing_below: small, italic: false, background: '', bold: false, underline: false,
     icon: ''}
   name: label_3
-  layout_properties: {grid_position: 'KLDCLE,DENFEG YAJRGV,NLMEAN'}
+  layout_properties: {grid_position: 'KLDCLE,DENFEG YAJRGV,NLMEAN', full_width_row: true}
 - type: TextArea
   properties: {}
   name: text_area_3
-  layout_properties: {grid_position: 'KLDCLE,DENFEG MEIVCM,OFEXEA'}
+  layout_properties: {grid_position: 'KLDCLE,DENFEG MEIVCM,OFEXEA', full_width_row: true}
 - type: Label
   properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
     text: DESCRIPCIÓN ENSEL, font_size: null, font: '', spacing_above: small, icon_align: left,
     spacing_below: small, italic: false, background: '', bold: false, underline: false,
     icon: ''}
   name: label_4
-  layout_properties: {grid_position: 'KLDCLE,XCDZFK CVOGSD,RLCPZU'}
+  layout_properties: {grid_position: 'KLDCLE,XCDZFK CVOGSD,RLCPZU', full_width_row: true}
 - type: TextArea
   properties: {}
   name: text_area_4
-  layout_properties: {grid_position: 'KLDCLE,XCDZFK JYCOIE,JUGFUP'}
+  layout_properties: {grid_position: 'KLDCLE,XCDZFK JYCOIE,JUGFUP', full_width_row: true}
+- type: Label
+  properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
+    text: ID CLIENTE, font_size: null, font: '', spacing_above: small, icon_align: left,
+    spacing_below: small, italic: false, background: '', bold: false, underline: false,
+    icon: ''}
+  name: label_7
+  layout_properties: {grid_position: 'KLDCLE,BQKFUL XFLOYH,DNOGPA'}
+- type: TextArea
+  properties: {}
+  name: text_area_5
+  layout_properties: {grid_position: 'KLDCLE,BQKFUL WFYCSC,XQBWCL', full_width_row: true}
 - type: Label
   properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
     text: DESCRIPCIÓN CLIENTE, font_size: null, font: '', spacing_above: small, icon_align: left,
     spacing_below: small, italic: false, background: '', bold: false, underline: false,
     icon: ''}
   name: label_5
-  layout_properties: {grid_position: 'KLDCLE,BQKFUL BUKZIG,BEPKHH'}
+  layout_properties: {grid_position: 'KLDCLE,SGZGKD AZNZYX,RVUVHC', full_width_row: true}
 - type: TextArea
   properties: {}
-  name: text_area_5
-  layout_properties: {grid_position: 'KLDCLE,BQKFUL KUEWFF,CQNPDE'}
+  name: text_area_6
+  layout_properties: {grid_position: 'KLDCLE,SGZGKD LJGBXL,PSURCZ', full_width_row: true}
 - type: Label
   properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
     text: REV CLIENTE, font_size: null, font: '', spacing_above: small, icon_align: left,
     spacing_below: small, italic: false, background: '', bold: false, underline: false,
     icon: ''}
   name: label_6
-  layout_properties: {grid_position: 'KLDCLE,PYNRGY TLNWJW,SGGJIN'}
+  layout_properties: {grid_position: 'KLDCLE,PYNRGY KHCPGZ,DMWUDS', full_width_row: true}
 - type: TextArea
   properties: {}
-  name: text_area_6
-  layout_properties: {grid_position: 'KLDCLE,PYNRGY NJGKFZ,QAVEJO'}
+  name: text_area_7
+  layout_properties: {grid_position: 'KLDCLE,PYNRGY EUNPXV,OMLYCA'}
 - type: Button
   properties: {text: button_1}
   name: button_1

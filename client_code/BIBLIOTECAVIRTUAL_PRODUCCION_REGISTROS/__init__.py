@@ -30,9 +30,8 @@ class BIBLIOTECAVIRTUAL_PRODUCCION_REGISTROS(BIBLIOTECAVIRTUAL_PRODUCCION_REGIST
     alert(
       BIBLIOTECAVIRTUAL_PRODUCCION_VISORARCHIVOS(self.datos),
       title = "VISOR DE DOCUMENTOS",
-      buttons = [("CERRAR", True)],
-      large = True,
-      dismissible=False
+      buttons = [],
+      large = True
     )
   def button_actualizar_click(self, **event_args):
     self.datos['marca_temporal'] = datetime.now()
