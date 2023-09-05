@@ -2,30 +2,72 @@ container:
   type: ColumnPanel
   properties: {col_widths: '{}'}
 components:
+- type: Label
+  properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
+    text: N° PARTE, font_size: null, font: '', spacing_above: small, icon_align: left,
+    spacing_below: small, italic: false, background: '', bold: false, underline: false,
+    icon: ''}
+  name: label_1
+  layout_properties: {grid_position: 'KLDCLE,DCJIVD QFOVYU,ZCVGZP'}
 - type: TextArea
   properties: {}
   name: text_area_1
-  layout_properties: {grid_position: 'KLDCLE,DCJIVD'}
+  layout_properties: {grid_position: 'KLDCLE,DCJIVD XIJFAI,WFAHIO'}
+- type: Label
+  properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
+    text: CATEGORÍA, font_size: null, font: '', spacing_above: small, icon_align: left,
+    spacing_below: small, italic: false, background: '', bold: false, underline: false,
+    icon: ''}
+  name: label_2
+  layout_properties: {grid_position: 'KLDCLE,PNMTUG XVPOGK,MPRALG'}
 - type: TextArea
   properties: {}
   name: text_area_2
-  layout_properties: {grid_position: 'KLDCLE,PNMTUG'}
+  layout_properties: {grid_position: 'KLDCLE,PNMTUG JEEHOK,GGKGQI'}
+- type: Label
+  properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
+    text: TIPO, font_size: null, font: '', spacing_above: small, icon_align: left,
+    spacing_below: small, italic: false, background: '', bold: false, underline: false,
+    icon: ''}
+  name: label_3
+  layout_properties: {grid_position: 'KLDCLE,DENFEG YAJRGV,NLMEAN'}
 - type: TextArea
   properties: {}
   name: text_area_3
-  layout_properties: {grid_position: 'KLDCLE,DENFEG'}
+  layout_properties: {grid_position: 'KLDCLE,DENFEG MEIVCM,OFEXEA'}
+- type: Label
+  properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
+    text: DESCRIPCIÓN ENSEL, font_size: null, font: '', spacing_above: small, icon_align: left,
+    spacing_below: small, italic: false, background: '', bold: false, underline: false,
+    icon: ''}
+  name: label_4
+  layout_properties: {grid_position: 'KLDCLE,XCDZFK CVOGSD,RLCPZU'}
 - type: TextArea
   properties: {}
   name: text_area_4
-  layout_properties: {grid_position: 'KLDCLE,XCDZFK'}
+  layout_properties: {grid_position: 'KLDCLE,XCDZFK JYCOIE,JUGFUP'}
+- type: Label
+  properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
+    text: DESCRIPCIÓN CLIENTE, font_size: null, font: '', spacing_above: small, icon_align: left,
+    spacing_below: small, italic: false, background: '', bold: false, underline: false,
+    icon: ''}
+  name: label_5
+  layout_properties: {grid_position: 'KLDCLE,BQKFUL BUKZIG,BEPKHH'}
 - type: TextArea
   properties: {}
   name: text_area_5
-  layout_properties: {grid_position: 'KLDCLE,BQKFUL'}
+  layout_properties: {grid_position: 'KLDCLE,BQKFUL KUEWFF,CQNPDE'}
+- type: Label
+  properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
+    text: REV CLIENTE, font_size: null, font: '', spacing_above: small, icon_align: left,
+    spacing_below: small, italic: false, background: '', bold: false, underline: false,
+    icon: ''}
+  name: label_6
+  layout_properties: {grid_position: 'KLDCLE,PYNRGY TLNWJW,SGGJIN'}
 - type: TextArea
   properties: {}
   name: text_area_6
-  layout_properties: {grid_position: 'KLDCLE,PYNRGY'}
+  layout_properties: {grid_position: 'KLDCLE,PYNRGY NJGKFZ,QAVEJO'}
 - type: Button
   properties: {text: button_1}
   name: button_1
