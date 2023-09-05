@@ -16,7 +16,7 @@ class INICIO(INICIOTemplate):
     open_form(
       'PRINCIPAL',
        datos = {
-         'id_usuario_erp': 7
+         'id_usuario_erp': 1
        }
     )
 
