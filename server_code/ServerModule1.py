@@ -59,6 +59,7 @@ def obtener_biblioteca_virtual(datos):
   for item in dicc_biblioteca:
     dicc_item = dict(item)
     dicc_item['numero_parte'] = dicc_numeros_parte[str(dicc_item['id_numero_parte'])]
+    #dicc_item['descripcion'] = dicc_numeros_parte[str(dicc_item['id_numero_parte'])]
     items.append(dicc_item)
   return items
 
