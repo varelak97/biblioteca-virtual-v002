@@ -8,6 +8,7 @@ from anvil.js.window import jQuery
 from anvil.js import get_dom_node
 from functools import partial
 from datetime import datetime
+import anvil.js.window
 
 class BIBLIOTECAVIRTUAL_PRODUCCION_VISORARCHIVOS(BIBLIOTECAVIRTUAL_PRODUCCION_VISORARCHIVOSTemplate):
   
@@ -20,8 +21,6 @@ class BIBLIOTECAVIRTUAL_PRODUCCION_VISORARCHIVOS(BIBLIOTECAVIRTUAL_PRODUCCION_VI
     self.init_components(**properties)
     self.datos = datos
     self.dom_node = get_dom_node(self.column_panel_visor_documento)
-    self.dom_node.addEventListener('contextmenu', partial(self.right_click, sender=self.column_panel_visor_documento))
-
     self.dicc_aux_tipos_documentos = {
       "amef": "AMEF",
       "empaque": "INSTRUCCIÓN DE EMPAQUE",
@@ -43,13 +42,14 @@ class BIBLIOTECAVIRTUAL_PRODUCCION_VISORARCHIVOS(BIBLIOTECAVIRTUAL_PRODUCCION_VI
   def inicializacion_visor_archivo(self, **event_args):
     archivo = anvil.server.call('obtener_documento_biblioteca_virtual', self.datos)
     url = archivo.get_url(False)
-    self.iframe = jQuery("<object width='100%' height='800px' oncontextmenu='return False'>").attr("data",f"{url}#toolbar=0")
+    self.iframe = jQuery("<object id='visor_archivo' width='100%' height='800px'>").attr("data",f"{url}#toolbar=0")
     #self.column_panel_visor_documento.clear()
     self.iframe.appendTo(self.dom_node)
+   
 
-  def right_click(self, e, sender, **event_args):
+  def right_click(self, e, sender):
     e.preventDefault() # stop the default context menu
-    alert("¡Click derecho!")
+    pass
     
   def file_loader_actualizar_documento_change(self, file, **event_args):
     self.file_loader_actualizar_documento.text = "ACTUALIZAR ARCHIVO"
@@ -63,4 +63,8 @@ class BIBLIOTECAVIRTUAL_PRODUCCION_VISORARCHIVOS(BIBLIOTECAVIRTUAL_PRODUCCION_VI
       self.datos['marca_temporal'] = datetime.now()
       anvil.server.call('subir_archivo_a_biblioteca', self.datos)
       self.inicializacion_visor_archivo()
-    
+
+  def form_show(self, **event_args):
+    visor = anvil.js.window.document.getElementById("visor_archivo")
+    print(visor)
+    visor.addEventListener("contextmenu", self.right_click)
