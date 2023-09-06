@@ -281,9 +281,21 @@ components:
   - {property: tag, code: '''diagrama_flujo'''}
   event_bindings: {change: file_loader_diagrama_flujo_change}
 - type: Label
-  properties: {}
+  properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+    visible: true, text: '', font_size: null, font: '', spacing_above: small, icon_align: left,
+    spacing_below: small, italic: false, background: '', bold: false, underline: false,
+    icon: ''}
   name: label_numero_parte
   layout_properties: {column: BQZFHA}
   data_bindings:
   - {property: text, code: 'self.item[''numero_parte'']'}
+- type: Label
+  properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+    visible: true, text: '', font_size: null, font: '', spacing_above: small, icon_align: left,
+    spacing_below: small, italic: false, background: '', bold: false, underline: false,
+    icon: ''}
+  name: label_descripcion
+  layout_properties: {column: EEYQUL}
+  data_bindings:
+  - {property: text, code: 'self.item[''descripcion'']'}
 is_package: true

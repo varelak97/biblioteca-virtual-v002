@@ -14,7 +14,7 @@ class RowTemplate1(RowTemplate1Template):
   
   def cambio_file_loader(self, file_loader):
     if len(file_loader.files) > 0:
-      self.parent.parent.parent.parent.raise_event(
+      self.parent.parent.parent.parent.parent.raise_event(
         'x-subir_archivo',
         datos = {
           'clave': file_loader.tag,
@@ -24,7 +24,7 @@ class RowTemplate1(RowTemplate1Template):
       )
 
   def ver_documento(self, clave):
-    self.parent.parent.parent.parent.raise_event(
+    self.parent.parent.parent.parent.parent.raise_event(
         'x-visualizar_archivo',
         datos = {
           'clave': clave,
@@ -33,7 +33,7 @@ class RowTemplate1(RowTemplate1Template):
     )
 
   def subir_archivo(self, file_loader):
-    id_usuario_erp = self.parent.parent.parent.parent.datos['id_usuario_erp']
+    id_usuario_erp = self.parent.parent.parent.parent.parent.datos['id_usuario_erp']
     responsables_documentos = anvil.server.call('responsables_documentos')
     if id_usuario_erp in responsables_documentos[file_loader.tag]:
       if file_loader.tag == 'amef':

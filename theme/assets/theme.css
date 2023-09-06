@@ -199,11 +199,13 @@ color: %color:On Primary Container%;
   padding: 8px;
 }
 
+
 @media(min-width:991px) {
   .content > * > .anvil-container {
     padding: 16px 24px;
   }
 }
+
 
 .content .anvil-measure-this {
   padding-bottom: 1px; /* Prevent margin collapse messing up embedding */

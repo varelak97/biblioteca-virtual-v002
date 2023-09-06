@@ -5,6 +5,7 @@ import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
 from ..BIBLIOTECAVIRTUAL_PRODUCCION_REGISTROS import BIBLIOTECAVIRTUAL_PRODUCCION_REGISTROS
+from ..BIBLIOTECAVIRTUAL_PRODUCCION_REGISTROS_copy import BIBLIOTECAVIRTUAL_PRODUCCION_REGISTROS_copy
 
 class PRINCIPAL(PRINCIPALTemplate):
   datos = {}

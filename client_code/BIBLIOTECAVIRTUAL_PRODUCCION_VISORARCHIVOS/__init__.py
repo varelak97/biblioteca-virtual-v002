@@ -10,14 +10,18 @@ from functools import partial
 from datetime import datetime
 
 class BIBLIOTECAVIRTUAL_PRODUCCION_VISORARCHIVOS(BIBLIOTECAVIRTUAL_PRODUCCION_VISORARCHIVOSTemplate):
-  iframe = None
+  
   datos = {}
   dicc_aux_tipos_documentos = {}
-  
+  iframe = None
+  dom_node = None
+
   def __init__(self, datos, **properties):
     self.init_components(**properties)
     self.datos = datos
-    
+    self.dom_node = get_dom_node(self.column_panel_visor_documento)
+    self.dom_node.addEventListener('contextmenu', partial(self.right_click, sender=self.column_panel_visor_documento))
+
     self.dicc_aux_tipos_documentos = {
       "amef": "AMEF",
       "empaque": "INSTRUCCIÓN DE EMPAQUE",
@@ -39,10 +43,14 @@ class BIBLIOTECAVIRTUAL_PRODUCCION_VISORARCHIVOS(BIBLIOTECAVIRTUAL_PRODUCCION_VI
   def inicializacion_visor_archivo(self, **event_args):
     archivo = anvil.server.call('obtener_documento_biblioteca_virtual', self.datos)
     url = archivo.get_url(False)
-    self.iframe = jQuery("<object width='100%' height='800px'>").attr("data",f"{url}#toolbar=0")
-    self.column_panel_visor_documento.clear()
-    self.iframe.appendTo(get_dom_node(self.column_panel_visor_documento))
-  
+    self.iframe = jQuery("<object width='100%' height='800px' oncontextmenu='return False'>").attr("data",f"{url}#toolbar=0")
+    #self.column_panel_visor_documento.clear()
+    self.iframe.appendTo(self.dom_node)
+
+  def right_click(self, e, sender, **event_args):
+    e.preventDefault() # stop the default context menu
+    alert("¡Click derecho!")
+    
   def file_loader_actualizar_documento_change(self, file, **event_args):
     self.file_loader_actualizar_documento.text = "ACTUALIZAR ARCHIVO"
     if len(self.file_loader_actualizar_documento.files) > 0:
