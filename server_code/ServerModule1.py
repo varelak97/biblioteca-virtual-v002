@@ -42,7 +42,17 @@ def obtener_biblioteca_virtual(datos):
         id_usuario_registrador=datos['id_usuario_erp'],
         marca_temporal=datos['marca_temporal']
       )
-  
+  #ids_usuarios_empaque = app_tables.produccion_bibliotecavirtual_equipotrabajo.get()['empaque']
+  #if self.datos['id_usuario_erp'] in ids_usuarios_empaque:
+  #  dicc_numeros_parte = {}
+  #  for renglon in app_tables.numerosparte_registro_infobase.search(registro_principal = True):
+  #    descricpion_cliente = ""
+  #    if len(renglon['clientes']) > 1:
+  #      for item in renglon['clientes']:
+  #        descricpion_cliente += f"{}"
+  #{str(renglon['id_registro_numero_parte']): {'numero_parte': renglon['numero_parte'], 'descripcion': f"{renglon['clientes'][0]['descripcion']} (Rev. {renglon['clientes'][0]['revision']})} })
+  #else:
+  #  dicc_numeros_parte = {str(renglon['id_registro_numero_parte']): {'numero_parte': renglon['numero_parte'], 'descripcion': renglon['descripcion_ensel']} for renglon in app_tables.numerosparte_registro_infobase.search(registro_principal = True)}
   dicc_numeros_parte = {str(renglon['id_registro_numero_parte']): renglon['numero_parte'] for renglon in app_tables.numerosparte_registro_infobase.search(registro_principal = True)}
   dicc_biblioteca = app_tables.produccion_bibliotecavirtual_registros.search(registro_principal=True)
   items = []

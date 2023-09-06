@@ -24,7 +24,7 @@ components:
     wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
     spacing_below: small, background: ''}
   name: card_data_grid_biblioteca
-  layout_properties: {grid_position: 'ZSGHDF,TWYNTJ'}
+  layout_properties: {grid_position: 'ZSGHDF,TWYNTJ', full_width_row: true}
   components:
   - type: Button
     properties: {role: elevated-button, align: center, tooltip: '', border: '', enabled: true,
@@ -38,12 +38,19 @@ components:
     properties:
       role: tonal-data-grid
       columns:
-      - {id: BQZFHA, title: N° PARTE, data_key: numero_parte, $$hashKey: 'object:4270'}
-      - {id: DMKUZC, title: AMEF, data_key: amef, $$hashKey: 'object:4389'}
-      - {id: ORXBEH, title: INSTRUCCIÓN DE EMPAQUE, data_key: empaque, $$hashKey: 'object:4272'}
-      - {id: ONWXBT, title: INSTRUCCIÓN INTERNA, data_key: instruccion_interna, $$hashKey: 'object:4271'}
-      - {id: JFTPTI, title: PLAN DE CONTROL, data_key: plan_control, $$hashKey: 'object:4391'}
-      - {id: BTJQKJ, title: DIAGRAMA DE FLUJO, data_key: diagrama_flujo, $$hashKey: 'object:10540'}
+      - {id: BQZFHA, title: N° PARTE, data_key: numero_parte, $$hashKey: 'object:4270',
+        width: '150'}
+      - {id: EEYQUL, title: DESCRIPCIÓN, data_key: descripcion, $$hashKey: 'object:828',
+        width: ''}
+      - {id: DMKUZC, title: AMEF, data_key: amef, $$hashKey: 'object:4389', width: '120'}
+      - {id: ORXBEH, title: INSTRUCCIÓN DE EMPAQUE, data_key: empaque, $$hashKey: 'object:4272',
+        width: '120'}
+      - {id: ONWXBT, title: INSTRUCCIÓN INTERNA, data_key: instruccion_interna, $$hashKey: 'object:4271',
+        width: '120'}
+      - {id: JFTPTI, title: PLAN DE CONTROL, data_key: plan_control, $$hashKey: 'object:4391',
+        width: '120'}
+      - {id: BTJQKJ, title: DIAGRAMA DE FLUJO, data_key: diagrama_flujo, $$hashKey: 'object:10540',
+        width: '120'}
       auto_header: true
       tooltip: ''
       border: ''
@@ -56,7 +63,7 @@ components:
       spacing_below: small
       background: ''
     name: data_grid_biblioteca_virtual
-    layout_properties: {grid_position: 'LMOOJC,ZRUZIS'}
+    layout_properties: {grid_position: 'LMOOJC,ZRUZIS', full_width_row: true}
     components:
     - type: DataRowPanel
       properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
