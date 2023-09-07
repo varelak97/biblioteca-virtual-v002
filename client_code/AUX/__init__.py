@@ -72,15 +72,18 @@ class AUX(AUXTemplate):
     for k, v in productos.items():
       print(f"{k}: {v}")
     print()
-    """
+    
     
     grupos_familia = [
       self.limpiar_lista(str(self.text_area_8.text).split('\n')), #nietos
       self.limpiar_lista(str(self.text_area_9.text).split('\n')), #hijos
       self.limpiar_lista(str(self.text_area_10.text).split('\n')) #facturables
     ]
-    anvil.server.call('carga_masiva',productos,datetime.now())
-    alert("","CARGA MASIVA COMPLETADA")
+    """
+    task = anvil.server.call('launch_background_task',productos,datetime.now())
+    while task.is_running():
+      self.label_progeso.text = task.get_state()['progreso']
+    print(task.get_termination_status())
     
   def limpiar_lista(self, lista):
     for item in lista:

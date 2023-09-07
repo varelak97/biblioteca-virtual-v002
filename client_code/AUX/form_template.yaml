@@ -120,4 +120,11 @@ components:
   name: button_1
   layout_properties: {grid_position: 'VBIFDU,JGZOTS'}
   event_bindings: {click: button_1_click}
+- type: Label
+  properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+    visible: true, text: '', font_size: null, font: '', spacing_above: small, icon_align: left,
+    spacing_below: small, italic: false, background: '', bold: false, underline: false,
+    icon: ''}
+  name: label_progreso
+  layout_properties: {grid_position: 'LRJZCC,QRETWZ', full_width_row: true}
 is_package: true

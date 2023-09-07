@@ -12,9 +12,17 @@ dicc_aux_tipos_documentos = {
   }
 
 @anvil.server.callable
+def launch_background_task(productos, marca_temporal):
+  return anvil.server.launch_background_task('carga_masiva', productos, marca_temporal)
+
+@anvil.server.background_task
 def carga_masiva(productos, marca_temporal):
+  anvil.server.task_state['progreso'] = None
   numeros_parte_existentes = [r['numero_parte'] for r in app_tables.numerosparte_registro_infobase.search(registro_principal = True)]
+  i = 0
   for numero_parte, columnas in productos.items():
+    i += 1
+    anvil.server.task_state['progreso'] = f"{i} / {len(productos)}"
     if numero_parte not in numeros_parte_existentes:
       app_tables.numerosparte_registro_infobase.add_row(
         id_renglon=max([renglon['id_renglon'] for renglon in app_tables.numerosparte_registro_infobase.search()]) + 1 if len(app_tables.numerosparte_registro_infobase.search()) > 0 else 1,
@@ -32,6 +40,8 @@ def carga_masiva(productos, marca_temporal):
         id_usuario_registrador=1,
         marca_temporal=marca_temporal
       )
+  anvil.server.task_state['progreso'] = "¡TERMINÉ!"
+    
     
 @anvil.server.callable
 def aux(tabla):
