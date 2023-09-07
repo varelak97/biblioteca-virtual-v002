@@ -12,6 +12,28 @@ dicc_aux_tipos_documentos = {
   }
 
 @anvil.server.callable
+def carga_masiva(productos, marca_temporal):
+  numeros_parte_existentes = [r['numero_parte'] for r in app_tables.numerosparte_registro_infobase.search(registro_principal = True)]
+  for numero_parte, columnas in productos.items():
+    if numero_parte not in numeros_parte_existentes:
+      app_tables.numerosparte_registro_infobase.add_row(
+        id_renglon=max([renglon['id_renglon'] for renglon in app_tables.numerosparte_registro_infobase.search()]) + 1 if len(app_tables.numerosparte_registro_infobase.search()) > 0 else 1,
+        id_registro_numero_parte=max([renglon['id_registro_numero_parte'] for renglon in app_tables.numerosparte_registro_infobase.search(registro_principal=True)]) + 1 if len(app_tables.numerosparte_registro_infobase.search()) > 0 else 1,
+        registro_principal=True,
+        registro_activo=True,
+        numero_parte = numero_parte,
+        tipo=columnas['tipo'],
+        categoria=columnas['categoria'],
+        descripcion_ensel=columnas['descripcion_ensel'],
+        revision_ensel='',
+        clientes=columnas['clientes'],
+        comentarios_renglon='Carga masiva (Sistemas)',
+        operacion="Alta",
+        id_usuario_registrador=1,
+        marca_temporal=marca_temporal
+      )
+    
+@anvil.server.callable
 def aux(tabla):
   for item in tabla:
     app_tables.numerosparte_registro_infobase.add_row(

@@ -4,6 +4,7 @@ import anvil.server
 import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
+from datetime import datetime
 
 class AUX(AUXTemplate):
   def __init__(self, **properties):
@@ -13,7 +14,7 @@ class AUX(AUXTemplate):
     # Any code you write here will run before the form opens.
 
   def button_1_click(self, **event_args):
-    
+    """
     info_productos = {
       'numero_parte': str(self.text_area_1.text).split('\n'),
       'categoria': str(self.text_area_2.text).split('\n'),
@@ -40,3 +41,50 @@ class AUX(AUXTemplate):
       for k,v in renglon.items():
         print(f"{k}: {v}")
     anvil.server.call('aux',tabla)
+    """
+    lista_numeros_parte = self.limpiar_lista(str(self.text_area_1.text).split('\n'))
+    lista_categorias = self.limpiar_lista(str(self.text_area_2.text).split('\n'))
+    lista_tipos = self.limpiar_lista(str(self.text_area_3.text).split('\n'))
+    lista_descripciones_ensel = self.limpiar_lista(str(self.text_area_4.text).split('\n'))
+    lista_ids_clientes = self.limpiar_lista(str(self.text_area_5.text).split('\n'))
+    lista_descripcion_cliente = self.limpiar_lista(str(self.text_area_6.text).split('\n'))
+    lista_revision = self.limpiar_lista(str(self.text_area_7.text).split('\n'))
+    
+    productos = {}
+    for i in range(len(lista_numeros_parte)):
+      if lista_tipos[i] == 'INTERNO':
+        clientes = None
+      else:
+        clientes = [
+          {
+            'id_cliente': int(lista_ids_clientes[i]),
+            'descripcion': lista_descripcion_cliente[i] if lista_descripcion_cliente[i] != None else "",
+            'revision': lista_revision[i] if lista_revision[i] != None else ""
+          }
+        ]
+      productos[lista_numeros_parte[i]] = {
+          'categoria': lista_categorias[i],
+          'tipo': lista_tipos[i],
+          'descripcion_ensel': lista_descripciones_ensel[i] if lista_descripciones_ensel[i] != None else "",
+          'clientes': clientes
+          }
+    """  
+    for k, v in productos.items():
+      print(f"{k}: {v}")
+    print()
+    """
+    
+    grupos_familia = [
+      self.limpiar_lista(str(self.text_area_8.text).split('\n')), #nietos
+      self.limpiar_lista(str(self.text_area_9.text).split('\n')), #hijos
+      self.limpiar_lista(str(self.text_area_10.text).split('\n')) #facturables
+    ]
+    anvil.server.call('carga_masiva',productos,datetime.now())
+    alert("","CARGA MASIVA COMPLETADA")
+    
+  def limpiar_lista(self, lista):
+    for item in lista:
+      while "  " in item:
+        item.replace("  "," ")
+      item.strip()
+    return lista
