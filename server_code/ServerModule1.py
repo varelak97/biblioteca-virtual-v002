@@ -103,10 +103,10 @@ def obtener_biblioteca_virtual(datos):
   ids_usuarios_empaque = app_tables.produccion_bibliotecavirtual_equipotrabajo.get()['empaque']
   if datos['id_usuario_erp'] in ids_usuarios_empaque:
     dicc_clientes = {str(renglon['id_registro_cliente']): renglon['nombre_cliente'] for renglon in app_tables.clientes_registro_infobase.search(registro_principal=True)}
-    for renglon in app_tables.numerosparte_registro_infobase.search(registro_principal = True):
+    for renglon in app_tables.numerosparte_registro_infobase.search(registro_principal = True, tipo="FACTURABLE"):
       descripcion = ""
       for item in renglon['clientes']:
-        descripcion += f"{dicc_clientes[str(item['id_cliente'])]}: "
+        descripcion += f"[{dicc_clientes[str(item['id_cliente'])]}]: "
         descripcion += f"{item['descripcion']} " if item['descripcion'] not in ["",None] else ""
         #descripcion += f"Rev. {item['revision']}\n" if item['revision'] not in ["",None] else ""
         descripcion += '\n'
