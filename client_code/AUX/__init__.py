@@ -82,7 +82,7 @@ class AUX(AUXTemplate):
     """
     task = anvil.server.call('launch_background_task',productos,datetime.now())
     while task.is_running():
-      self.label_progeso.text = task.get_state()['progreso']
+      self.label_progreso.text = task.get_state()['progreso']
     print(task.get_termination_status())
     
   def limpiar_lista(self, lista):
