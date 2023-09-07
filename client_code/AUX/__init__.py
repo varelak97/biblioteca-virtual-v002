@@ -5,6 +5,7 @@ import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
 from datetime import datetime
+from time import sleep
 
 class AUX(AUXTemplate):
   def __init__(self, **properties):
@@ -91,3 +92,10 @@ class AUX(AUXTemplate):
         item.replace("  "," ")
       item.strip()
     return lista
+
+  def button_2_click(self, **event_args):
+    task = anvil.server.call('launch_background_task',datetime.now())
+    sleep(5)
+    while task.is_running():
+      self.label_progreso.text = task.get_state()['progreso']
+    print(task.get_termination_status())

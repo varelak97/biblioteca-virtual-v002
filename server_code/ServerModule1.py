@@ -11,9 +11,32 @@ dicc_aux_tipos_documentos = {
     "diagrama_flujo": "DIAGRAMA DE FLUJO"
   }
 
+@anvil.server.background_task
+def importar_facturables(marca_temporal):
+  anvil.server.task_state['progreso'] = None
+  ids_numeros_parte_ensel = [renglon['id_registro_numero_parte'] for renglon in app_tables.numerosparte_registro_infobase.search(registro_principal=True, tipo="FACTURABLE")]
+  ids_numeros_parte_biblioteca = [renglon['id_numero_parte'] for renglon in app_tables.produccion_bibliotecavirtual_registros.search(registro_principal=True)]
+  dif = len(ids_numeros_parte_ensel) - len(ids_numeros_parte_biblioteca)
+  i = 0
+  for id_numero_parte in ids_numeros_parte_ensel:
+    i += 1
+    anvil.server.task_state['progreso'] = f"{i} / {dif}"
+    if id_numero_parte not in ids_numeros_parte_biblioteca:
+      nuevo_renglon = app_tables.produccion_bibliotecavirtual_registros.add_row(
+        id_renglon = max([renglon['id_renglon'] for renglon in app_tables.produccion_bibliotecavirtual_registros.search()]) + 1 if len(app_tables.produccion_bibliotecavirtual_registros.search()) > 0 else 1,
+        id_registro_entrada = max([renglon['id_registro_entrada'] for renglon in app_tables.produccion_bibliotecavirtual_registros.search(registro_principal=True)]) + 1 if len(app_tables.produccion_bibliotecavirtual_registros.search()) > 0 else 1,
+        id_numero_parte= id_numero_parte,
+        registro_principal=True,
+        operacion='Incorporación automática de número de parte.',
+        id_usuario_registrador=0,
+        marca_temporal=marca_temporal
+      )
+  anvil.server.task_state['progreso'] = "¡TERMINÉ!"
+  
+
 @anvil.server.callable
-def launch_background_task(productos, marca_temporal):
-  return anvil.server.launch_background_task('carga_masiva', productos, marca_temporal)
+def launch_background_task(marca_temporal):
+  return anvil.server.launch_background_task('importar_facturables', marca_temporal)
 
 @anvil.server.background_task
 def carga_masiva(productos, marca_temporal):
