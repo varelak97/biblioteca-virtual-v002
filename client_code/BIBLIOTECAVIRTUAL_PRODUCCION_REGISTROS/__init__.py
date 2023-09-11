@@ -41,9 +41,23 @@ class BIBLIOTECAVIRTUAL_PRODUCCION_REGISTROS(BIBLIOTECAVIRTUAL_PRODUCCION_REGIST
     self.text_box_filtro_numero_parte_change()
 
   def text_box_filtro_numero_parte_change(self, **event_args):
+    """
     items = self.biblioteca.copy()
     if len(self.text_box_filtro_numero_parte.text) > 0:
       items = [item for item in items if str(self.text_box_filtro_numero_parte.text).upper() in str(item['numero_parte']).upper()]
+    self.repeating_panel_biblioteca.items = items
+    """
+    self.filtros()
+  
+  def text_box_filtro_descripcion_change(self, **event_args):
+    self.filtros()
+
+  def filtros(self):
+    items = self.biblioteca.copy()
+    if len(self.text_box_filtro_numero_parte.text) > 0:
+      items = [item for item in items if str(self.text_box_filtro_numero_parte.text).upper() in str(item['numero_parte']).upper()]
+    if len(self.text_box_filtro_descripcion.text) > 0:
+      items = [item for item in items if str(self.text_box_filtro_descripcion.text).upper() in str(item['descripcion']).upper()]
     self.repeating_panel_biblioteca.items = items
 
   
