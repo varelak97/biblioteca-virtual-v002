@@ -135,4 +135,24 @@ components:
     icon: ''}
   name: label_progreso
   layout_properties: {grid_position: 'OUSKJC,MYEOOU', full_width_row: true}
+- type: Button
+  properties: {role: elevated-button, align: center, tooltip: '', border: '', enabled: true,
+    foreground: '', visible: true, text: SUBIR HIJOS, font_size: null, font: '', spacing_above: small,
+    icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+    underline: false, icon: ''}
+  name: button_subir_hijos
+  layout_properties:
+    col_widths: {}
+    grid_position: EFWKQG,MQQUPV
+  event_bindings: {click: button_subir_hijos_click}
+- type: Label
+  properties: {}
+  name: label_1_copy
+  layout_properties:
+    col_widths: {}
+    grid_position: PLAGTG,RVKVJG
+- type: Timer
+  properties: {}
+  name: timer_1
+  event_bindings: {tick: timer_1_tick}
 is_package: true

@@ -12,6 +12,20 @@ dicc_aux_tipos_documentos = {
   }
 
 @anvil.server.background_task
+def hijos(dicc):
+  anvil.server.task_state['progreso'] = "COMENZANDO"
+  i = 0
+  for k, v in dicc.items():
+    i += 1
+    anvil.server.task_state['progreso'] = f"{i} / {len(dicc.keys())}"
+    app_tables.numerosparte_registro_infobase.get(id_registro_numero_parte=int(k), registro_principal=True).update(id_hijos=v)
+  anvil.server.task_state['progreso'] = "TERMINADO"
+  
+@anvil.server.callable
+def aux(dicc):
+  return anvil.server.launch_background_task('hijos', dicc)
+
+@anvil.server.background_task
 def importar_facturables(marca_temporal):
   anvil.server.task_state['progreso'] = None
   ids_numeros_parte_ensel = [renglon['id_registro_numero_parte'] for renglon in app_tables.numerosparte_registro_infobase.search(registro_principal=True, tipo="FACTURABLE")]
@@ -65,7 +79,7 @@ def carga_masiva(productos, marca_temporal):
       )
   anvil.server.task_state['progreso'] = "¡TERMINÉ!"
     
-    
+"""    
 @anvil.server.callable
 def aux(tabla):
   for item in tabla:
@@ -80,7 +94,7 @@ def aux(tabla):
       descripcion_ensel=item['descripcion_ensel'],
       clientes=item['clientes']
     )
-  
+"""  
 @anvil.server.callable
 def obtener_biblioteca_virtual(datos):
   """datos['id_usuario_erp'] = 0 #Operación atribuíble a ERP aunque es accionada por un usuario.
