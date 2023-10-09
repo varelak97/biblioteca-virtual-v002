@@ -5,6 +5,7 @@ import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
 from datetime import datetime
+from time import sleep
 from ..BIBLIOTECAVIRTUAL_PRODUCCION_VISORARCHIVOS import BIBLIOTECAVIRTUAL_PRODUCCION_VISORARCHIVOS
 
 
@@ -36,9 +37,17 @@ class BIBLIOTECAVIRTUAL_PRODUCCION_REGISTROS(BIBLIOTECAVIRTUAL_PRODUCCION_REGIST
   def button_actualizar_click(self, **event_args):
     self.repeating_panel_biblioteca.items = []
     self.datos['marca_temporal'] = datetime.now()
-    self.biblioteca = list(anvil.server.call('obtener_biblioteca_virtual',self.datos))
-    self.biblioteca.sort(key=lambda d:d['numero_parte'])
-    self.text_box_filtro_numero_parte_change()
+    task_obtener_biblioteca_virtual = anvil.server.call('lanzar_background_task_obtener_biblioteca_virtual',self.datos)
+    sleep(2)
+    with Notification(task_obtener_biblioteca_virtual.get_state()['progreso']):
+      while task_obtener_biblioteca_virtual.is_running():
+        pass
+    if task_obtener_biblioteca_virtual.get_termination_status() == 'completed':
+      self.biblioteca = list(task_obtener_biblioteca_virtual.get_state()['items'])
+      self.biblioteca.sort(key=lambda d:d['numero_parte'])
+      self.text_box_filtro_numero_parte_change()
+    else:
+      alert("Ocurrió un problema al intentar cargar la base de datos con los registros de la biblioteca virtual:\nERROR WHEN TRYING TO LAUNCH BACKGROUND TASK\n\nNotifica este error al equipo de Sistemas.")
 
   def text_box_filtro_numero_parte_change(self, **event_args):
     """

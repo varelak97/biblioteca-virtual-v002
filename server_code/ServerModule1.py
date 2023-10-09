@@ -96,6 +96,10 @@ def aux(tabla):
     )
 """  
 @anvil.server.callable
+def lanzar_background_task_obtener_biblioteca_virtual(datos):
+  return anvil.server.launch_background_task('obtener_biblioteca_virtual', datos)
+  
+@anvil.server.background_task
 def obtener_biblioteca_virtual(datos):
   """datos['id_usuario_erp'] = 0 #Operación atribuíble a ERP aunque es accionada por un usuario.
   ids_numeros_parte_ensel = [renglon['id_registro_numero_parte'] for renglon in app_tables.numerosparte_registro_infobase.search(registro_principal=True, tipo="FACTURABLE")]
@@ -112,6 +116,7 @@ def obtener_biblioteca_virtual(datos):
         marca_temporal=datos['marca_temporal']
       )
   """
+  anvil.server.task_state['progreso'] = "Cargando..."
   dicc_numeros_parte = {}
   dicc_biblioteca = app_tables.produccion_bibliotecavirtual_registros.search(registro_principal=True)
   ids_usuarios_empaque = app_tables.produccion_bibliotecavirtual_equipotrabajo.get()['empaque']
@@ -133,7 +138,9 @@ def obtener_biblioteca_virtual(datos):
     dicc_item['numero_parte'] = dicc_numeros_parte[str(dicc_item['id_numero_parte'])]['numero_parte']
     dicc_item['descripcion'] = dicc_numeros_parte[str(dicc_item['id_numero_parte'])]['descripcion']
     items.append(dicc_item)
-  return items
+  anvil.server.task_state['progreso'] = "Terminado"
+  anvil.server.task_state['items'] = items
+  #return items
 
 @anvil.server.callable
 def subir_archivo_a_biblioteca(datos):
@@ -173,3 +180,6 @@ def obtener_documento_biblioteca_virtual(datos):
 @anvil.server.callable
 def responsables_documentos():
   return dict(app_tables.produccion_bibliotecavirtual_equipotrabajo.get(registro_principal=True))
+
+
+
