@@ -87,6 +87,7 @@ components:
               bold: false, underline: false}
             name: text_box_filtro_numero_parte
             layout_properties: {column: BQZFHA}
+            event_bindings: {change: text_box_filtro_numero_parte_change}
           - type: TextBox
             properties: {role: outlined, align: center, hide_text: false, tooltip: '',
               placeholder: '', border: '', enabled: true, foreground: '', visible: true,
@@ -95,6 +96,7 @@ components:
               bold: false, underline: false}
             name: text_box_filtro_descripcion
             layout_properties: {column: EEYQUL}
+            event_bindings: {change: text_box_filtro_descripcion_change}
         - type: RepeatingPanel
           properties: {spacing_above: none, spacing_below: none, item_template: BIBLIOTECAVIRTUAL_PRODUCCION_OPERACION.RowTemplate1}
           name: repeating_panel_biblioteca
