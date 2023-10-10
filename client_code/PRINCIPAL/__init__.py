@@ -5,7 +5,7 @@ import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
 from ..BIBLIOTECAVIRTUAL_PRODUCCION_REGISTROS import BIBLIOTECAVIRTUAL_PRODUCCION_REGISTROS
-from ..BIBLIOTECAVIRTUAL_PRODUCCION_REGISTROS_copy import BIBLIOTECAVIRTUAL_PRODUCCION_REGISTROS_copy
+from ..BIBLIOTECAVIRTUAL_PRODUCCION_OPERACION import BIBLIOTECAVIRTUAL_PRODUCCION_OPERACION
 
 class PRINCIPAL(PRINCIPALTemplate):
   datos = {}
@@ -16,6 +16,8 @@ class PRINCIPAL(PRINCIPALTemplate):
     self.datos = datos
 
   def actualizar_form_activo(self, datos, **event_args):
+    if datos['clave_form'] == 'BIBLIOTECAVIRTUAL_PRODUCCION_OPERACION':
+      self.abrir_form(BIBLIOTECAVIRTUAL_PRODUCCION_OPERACION(datos))
     if datos['clave_form'] == 'BIBLIOTECAVIRTUAL_PRODUCCION_REGISTROS':
       self.abrir_form(BIBLIOTECAVIRTUAL_PRODUCCION_REGISTROS(datos))
 
@@ -29,4 +31,9 @@ class PRINCIPAL(PRINCIPALTemplate):
 
   def link_nav_biblioteca_virtual_click(self, **event_args):
     self.datos['clave_form'] = "BIBLIOTECAVIRTUAL_PRODUCCION_REGISTROS"
+
+    #CÓDIGO PARA PRUEBAS (DOCUMENTAR SIGUIENTE IF UNA VEZ FINALIZADAS):
+    if self.datos['id_usuario_erp'] == 1:
+      self.datos['clave_form'] = "BIBLIOTECAVIRTUAL_PRODUCCION_OPERACION"
+    
     self.actualizar_form_activo(self.datos)

@@ -96,7 +96,7 @@ components:
           layout_properties: {column: EEYQUL}
           event_bindings: {change: text_box_filtro_descripcion_change}
       - type: RepeatingPanel
-        properties: {spacing_above: none, spacing_below: none, item_template: BIBLIOTECAVIRTUAL_PRODUCCION_REGISTROS.RowTemplate1}
+        properties: {spacing_above: none, spacing_below: none, item_template: BIBLIOTECAVIRTUAL_PRODUCCION_OPERACION.RowTemplate1}
         name: repeating_panel_biblioteca
         layout_properties: {}
 is_package: true

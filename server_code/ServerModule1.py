@@ -143,6 +143,26 @@ def obtener_biblioteca_virtual(datos):
   #return items
 
 @anvil.server.callable
+def lanzar_background_task_obtener_biblioteca_virtual_2(datos):
+  return anvil.server.launch_background_task('obtener_biblioteca_virtual_2', datos)
+  
+@anvil.server.background_task
+def obtener_biblioteca_virtual_2(datos):
+  anvil.server.task_state['progreso'] = "Cargando..."
+  dicc_numeros_parte = {}
+  dicc_biblioteca = app_tables.produccion_bibliotecavirtual_registros.search(registro_principal=True)
+  dicc_numeros_parte = {str(renglon['id_registro_numero_parte']): {'numero_parte': renglon['numero_parte'], 'descripcion': renglon['descripcion_ensel']} for renglon in app_tables.numerosparte_registro_infobase.search(registro_principal = True)}
+  items = []
+  
+  for item in dicc_biblioteca:
+    dicc_item = {}
+    dicc_item['numero_parte'] = dicc_numeros_parte[str(item['id_numero_parte'])]['numero_parte']
+    dicc_item['descripcion'] = dicc_numeros_parte[str(item['id_numero_parte'])]['descripcion']
+    items.append(dicc_item)
+  anvil.server.task_state['progreso'] = "Terminado"
+  anvil.server.task_state['items'] = items
+
+@anvil.server.callable
 def subir_archivo_a_biblioteca(datos):
   id_numero_parte = obtener_id_numero_parte(datos['numero_parte'])
   renglon_anterior = app_tables.produccion_bibliotecavirtual_registros.get(registro_principal=True, id_numero_parte=id_numero_parte)
@@ -181,5 +201,7 @@ def obtener_documento_biblioteca_virtual(datos):
 def responsables_documentos():
   return dict(app_tables.produccion_bibliotecavirtual_equipotrabajo.get(registro_principal=True))
 
-
-
+@anvil.server.callable
+def registro_documentos_numero_parte(numero_parte):
+  id_numero_parte = obtener_id_numero_parte(numero_parte)
+  return app_tables.produccion_bibliotecavirtual_registros.get(id_numero_parte=id_numero_parte, registro_principal=True)

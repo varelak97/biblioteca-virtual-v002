@@ -1,0 +1,31 @@
+container:
+  type: DataRowPanel
+  event_bindings: {}
+components:
+- type: Label
+  properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+    visible: true, text: '', font_size: null, font: '', spacing_above: small, icon_align: left,
+    spacing_below: small, italic: false, background: '', bold: false, underline: false,
+    icon: ''}
+  name: label_numero_parte
+  layout_properties: {column: BQZFHA}
+  data_bindings:
+  - {property: text, code: 'self.item[''numero_parte'']'}
+- type: Label
+  properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+    visible: true, text: '', font_size: null, font: '', spacing_above: small, icon_align: left,
+    spacing_below: small, italic: false, background: '', bold: false, underline: false,
+    icon: ''}
+  name: label_descripcion
+  layout_properties: {column: EEYQUL}
+  data_bindings:
+  - {property: text, code: 'self.item[''descripcion'']'}
+- type: Button
+  properties: {role: elevated-button, align: center, tooltip: '', border: '', enabled: true,
+    foreground: '', visible: true, text: '', font_size: null, font: '', spacing_above: small,
+    icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+    underline: false, icon: 'fa:bars'}
+  name: button_accion
+  layout_properties: {column: DMKUZC}
+  event_bindings: {click: button_accion_click}
+is_package: true
