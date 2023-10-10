@@ -41,10 +41,13 @@ class BIBLIOTECAVIRTUAL_PRODUCCION_VISORARCHIVOS(BIBLIOTECAVIRTUAL_PRODUCCION_VI
 
   def inicializacion_visor_archivo(self, **event_args):
     archivo = anvil.server.call('obtener_documento_biblioteca_virtual', self.datos)
-    url = archivo.get_url(False)
-    self.iframe = jQuery("<object width='100%' height='800px'>").attr("data",f"{url}#toolbar=0")
-    self.column_panel_visor_documento.clear()
-    self.iframe.appendTo(self.dom_node)
+    if archivo == None:
+      self.file_loader_actualizar_documento.text = "SUBIR DOCUMENTO"
+    else:
+      url = archivo.get_url(False)
+      self.iframe = jQuery("<object width='100%' height='800px'>").attr("data",f"{url}#toolbar=0")
+      self.column_panel_visor_documento.clear()
+      self.iframe.appendTo(self.dom_node)
     
   def file_loader_actualizar_documento_change(self, file, **event_args):
     self.file_loader_actualizar_documento.text = "ACTUALIZAR ARCHIVO"

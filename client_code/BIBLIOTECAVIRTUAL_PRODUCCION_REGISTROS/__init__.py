@@ -39,6 +39,7 @@ class BIBLIOTECAVIRTUAL_PRODUCCION_REGISTROS(BIBLIOTECAVIRTUAL_PRODUCCION_REGIST
       buttons = [],
       large = True
     )
+  
   def button_actualizar_click(self, **event_args):
     self.repeating_panel_biblioteca.items = []
     self.datos['marca_temporal'] = datetime.now()
