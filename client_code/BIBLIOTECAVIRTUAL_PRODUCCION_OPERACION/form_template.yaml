@@ -81,7 +81,7 @@ components:
           components:
           - type: TextBox
             properties: {role: outlined, align: center, hide_text: false, tooltip: '',
-              placeholder: '', border: '', enabled: true, foreground: '', visible: true,
+              placeholder: FILTRO..., border: '', enabled: true, foreground: '', visible: true,
               text: '', font_size: null, font: '', spacing_above: small, type: text,
               spacing_below: small, italic: false, background: 'theme:On Primary',
               bold: false, underline: false}
@@ -90,7 +90,7 @@ components:
             event_bindings: {change: text_box_filtro_numero_parte_change}
           - type: TextBox
             properties: {role: outlined, align: center, hide_text: false, tooltip: '',
-              placeholder: '', border: '', enabled: true, foreground: '', visible: true,
+              placeholder: FILTRO..., border: '', enabled: true, foreground: '', visible: true,
               text: '', font_size: null, font: '', spacing_above: small, type: text,
               spacing_below: small, italic: false, background: 'theme:On Primary',
               bold: false, underline: false}

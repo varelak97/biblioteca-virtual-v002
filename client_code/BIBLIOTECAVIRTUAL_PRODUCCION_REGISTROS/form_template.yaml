@@ -42,61 +42,34 @@ components:
       event_bindings: {click: button_actualizar_click}
     - type: DataGrid
       properties:
-        role: tonal-data-grid
+        role: null
         columns:
-        - {id: BQZFHA, title: N° PARTE, data_key: numero_parte, $$hashKey: 'object:4270',
-          width: '175'}
-        - {id: EEYQUL, title: DESCRIPCIÓN, data_key: descripcion, $$hashKey: 'object:828',
-          width: ''}
-        - {id: DMKUZC, title: AMEF, data_key: amef, $$hashKey: 'object:4389', width: '120'}
-        - {id: ORXBEH, title: INSTRUCCIÓN DE EMPAQUE, data_key: empaque, $$hashKey: 'object:4272',
-          width: '120'}
-        - {id: ONWXBT, title: INSTRUCCIÓN INTERNA, data_key: instruccion_interna,
-          $$hashKey: 'object:4271', width: '120'}
-        - {id: JFTPTI, title: PLAN DE CONTROL, data_key: plan_control, $$hashKey: 'object:4391',
-          width: '120'}
-        - {id: BTJQKJ, title: DIAGRAMA DE FLUJO, data_key: diagrama_flujo, $$hashKey: 'object:10540',
-          width: '120'}
+        - {id: AZLEHW, title: NÚMERO DE PARTE, data_key: numero_parte, $$hashKey: 'object:27563'}
+        - {id: BSAFNP, title: DESCRIPCIÓN ENSEL, data_key: descripcion_ensel, $$hashKey: 'object:27564'}
+        - {id: BYKIZK, title: AMEF, data_key: amef, $$hashKey: 'object:27565', width: '200'}
+        - {id: XNFKAC, title: INSTRUCCIÓN DE EMPAQUE, data_key: empaque, $$hashKey: 'object:27602',
+          width: '200'}
+        - {id: JGIJGE, title: INSTRUCCIÓN INTERNA, data_key: instruccion_interna,
+          $$hashKey: 'object:27604', width: '200'}
+        - {id: CJLKZM, title: PLAN DE CONTROL, data_key: plan_control, $$hashKey: 'object:27606',
+          width: '200'}
+        - {id: DRDGCI, title: Column 1, data_key: column_1, $$hashKey: 'object:27608'}
         auto_header: true
         tooltip: ''
         border: ''
         foreground: ''
-        rows_per_page: 1000
+        rows_per_page: 20
         visible: true
         wrap_on: never
         show_page_controls: true
         spacing_above: small
         spacing_below: small
         background: ''
-      name: data_grid_biblioteca_virtual
-      layout_properties: {grid_position: 'LMOOJC,ZRUZIS', full_width_row: true}
+      name: data_grid_registros_biblioteca_virtual
+      layout_properties: {grid_position: 'SLNEEE,IGZKWY'}
       components:
-      - type: DataRowPanel
-        properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-          auto_display_data: true, visible: true, item: null, font_size: null, font: '',
-          spacing_above: none, spacing_below: none, italic: false, background: 'theme:Secondary',
-          bold: false, underline: false}
-        name: data_row_filtros
-        layout_properties: {}
-        components:
-        - type: TextBox
-          properties: {role: outlined, align: left, hide_text: false, tooltip: '',
-            placeholder: Buscar..., border: '', enabled: true, foreground: '', visible: true,
-            text: '', font_size: 14, font: '', spacing_above: small, type: text, spacing_below: small,
-            italic: false, background: 'theme:On Primary', bold: false, underline: false}
-          name: text_box_filtro_numero_parte
-          layout_properties: {column: BQZFHA}
-          event_bindings: {change: text_box_filtro_numero_parte_change}
-        - type: TextBox
-          properties: {role: outlined, align: left, hide_text: false, tooltip: '',
-            placeholder: Buscar..., border: '', enabled: true, foreground: '', visible: true,
-            text: '', font_size: 14, font: '', spacing_above: small, type: text, spacing_below: small,
-            italic: false, background: 'theme:On Primary', bold: false, underline: false}
-          name: text_box_filtro_descripcion
-          layout_properties: {column: EEYQUL}
-          event_bindings: {change: text_box_filtro_descripcion_change}
       - type: RepeatingPanel
-        properties: {spacing_above: none, spacing_below: none, item_template: BIBLIOTECAVIRTUAL_PRODUCCION_OPERACION.RowTemplate1}
-        name: repeating_panel_biblioteca
+        properties: {spacing_above: none, spacing_below: none, item_template: BIBLIOTECAVIRTUAL_PRODUCCION_REGISTROS.RowTemplate2}
+        name: repeating_panel_1
         layout_properties: {}
 is_package: true
