@@ -31,9 +31,9 @@ class PRINCIPAL(PRINCIPALTemplate):
 
   def link_nav_biblioteca_virtual_click(self, **event_args):
     self.datos['clave_form'] = "BIBLIOTECAVIRTUAL_PRODUCCION_REGISTROS"
-
+    """
     #CÓDIGO PARA PRUEBAS (DOCUMENTAR SIGUIENTE IF UNA VEZ FINALIZADAS):
     if self.datos['id_usuario_erp'] == 1:
       self.datos['clave_form'] = "BIBLIOTECAVIRTUAL_PRODUCCION_OPERACION"
-    
+    """
     self.actualizar_form_activo(self.datos)

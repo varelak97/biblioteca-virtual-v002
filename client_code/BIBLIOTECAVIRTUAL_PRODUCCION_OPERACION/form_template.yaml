@@ -77,7 +77,7 @@ components:
             spacing_above: none, spacing_below: none, italic: false, background: 'theme:Outline',
             bold: false, underline: false}
           name: data_row_panel_1
-          layout_properties: {}
+          layout_properties: {pinned: true}
           components:
           - type: TextBox
             properties: {role: outlined, align: center, hide_text: false, tooltip: '',

@@ -115,13 +115,12 @@ def obtener_biblioteca_virtual(datos):
         id_usuario_registrador=datos['id_usuario_erp'],
         marca_temporal=datos['marca_temporal']
       )
-  """
-  anvil.server.task_state['progreso'] = "Cargando..."
+  
   dicc_numeros_parte = {}
   dicc_biblioteca = app_tables.produccion_bibliotecavirtual_registros.search(registro_principal=True)
   ids_usuarios_empaque = app_tables.produccion_bibliotecavirtual_equipotrabajo.get()['empaque']
   if datos['id_usuario_erp'] in ids_usuarios_empaque:
-    dicc_clientes = {str(renglon['id_registro_cliente']): renglon['nombre_cliente'] for renglon in app_tables.clientes_registro_infobase.search(registro_principal=True)}
+  dicc_clientes = {str(renglon['id_registro_cliente']): renglon['nombre_cliente'] for renglon in app_tables.clientes_registro_infobase.search(registro_principal=True)}
     for renglon in app_tables.numerosparte_registro_infobase.search(registro_principal = True, tipo="FACTURABLE"):
       descripcion = ""
       for item in renglon['clientes']:
@@ -131,12 +130,18 @@ def obtener_biblioteca_virtual(datos):
         descripcion += '\n'
         dicc_numeros_parte.update({str(renglon['id_registro_numero_parte']): {'numero_parte': renglon['numero_parte'], 'descripcion': descripcion}})
   else:
-    dicc_numeros_parte = {str(renglon['id_registro_numero_parte']): {'numero_parte': renglon['numero_parte'], 'descripcion': renglon['descripcion_ensel']} for renglon in app_tables.numerosparte_registro_infobase.search(registro_principal = True)}
+  """
+  anvil.server.task_state['progreso'] = "Cargando..."
+  dicc_numeros_parte = {str(renglon['id_registro_numero_parte']): {'numero_parte': renglon['numero_parte'], 'descripcion': renglon['descripcion_ensel']} for renglon in app_tables.numerosparte_registro_infobase.search(registro_principal = True)}
+  dicc_biblioteca = app_tables.produccion_bibliotecavirtual_registros.search(registro_principal=True)
   items = []
   for item in dicc_biblioteca:
-    dicc_item = dict(item)
-    dicc_item['numero_parte'] = dicc_numeros_parte[str(dicc_item['id_numero_parte'])]['numero_parte']
-    dicc_item['descripcion'] = dicc_numeros_parte[str(dicc_item['id_numero_parte'])]['descripcion']
+    #dicc_item = dict(item)
+    dicc_item = {}
+    dicc_item['numero_parte'] = dicc_numeros_parte[str(item['id_numero_parte'])]['numero_parte']
+    dicc_item['descripcion'] = dicc_numeros_parte[str(item['id_numero_parte'])]['descripcion']
+    for k in ['amef','empaque','instruccion_interna','plan_control','diagrama_flujo']:
+      dicc_item[k] = False if item[k] == None else True
     items.append(dicc_item)
   anvil.server.task_state['progreso'] = "Terminado"
   anvil.server.task_state['items'] = items
