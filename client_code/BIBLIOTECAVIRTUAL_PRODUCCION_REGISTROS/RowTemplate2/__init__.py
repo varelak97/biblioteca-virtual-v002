@@ -15,7 +15,8 @@ class RowTemplate2(RowTemplate2Template):
         'x-visualizar_archivo',
         datos = {
           'clave': clave,
-          'numero_parte': self.label_numero_parte.text
+          'numero_parte': self.label_numero_parte.text,
+          'recargar_registros': False
         }
     )
     

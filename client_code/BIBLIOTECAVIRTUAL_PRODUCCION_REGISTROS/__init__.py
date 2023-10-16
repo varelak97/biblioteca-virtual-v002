@@ -33,12 +33,18 @@ class BIBLIOTECAVIRTUAL_PRODUCCION_REGISTROS(BIBLIOTECAVIRTUAL_PRODUCCION_REGIST
 
   def visualizar_archivo(self, datos, **event_args):
     self.datos.update(**datos)
-    alert(
+    ban_archivo_actualizado = alert(
       BIBLIOTECAVIRTUAL_PRODUCCION_VISORARCHIVOS(self.datos),
       title = "VISOR DE DOCUMENTOS",
       buttons = [],
       large = True
     )
+    if ban_archivo_actualizado:
+      self.datos['recargar_registros'] = True
+      self.visualizar_archivo(self.datos)
+    elif self.datos['recargar_registros']:
+      self.button_actualizar_click()
+      #self.datos['recargar_registros'] = False
   
   def button_actualizar_click(self, **event_args):
     self.repeating_panel_biblioteca.items = []

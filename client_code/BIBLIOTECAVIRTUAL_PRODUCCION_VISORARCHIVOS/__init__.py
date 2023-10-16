@@ -60,4 +60,5 @@ class BIBLIOTECAVIRTUAL_PRODUCCION_VISORARCHIVOS(BIBLIOTECAVIRTUAL_PRODUCCION_VI
           break
       self.datos['marca_temporal'] = datetime.now()
       anvil.server.call('subir_archivo_a_biblioteca', self.datos)
-      self.inicializacion_visor_archivo()
+      self.raise_event('x-close-alert', value=True)
+      #self.inicializacion_visor_archivo()
