@@ -49,9 +49,3 @@ class RowTemplate2(RowTemplate2Template):
       self.ver_documento('diagrama_flujo')
     else:
       Notification("No hay documento de DIAGRAMA DE FLUJO almacenado ni cuentas con privilegio para ingresar uno nuevo.", style="danger", timeout=3).show()
-
-
-
-
-
-
