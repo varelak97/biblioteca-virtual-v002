@@ -136,13 +136,14 @@ def obtener_biblioteca_virtual(datos):
   dicc_biblioteca = app_tables.produccion_bibliotecavirtual_registros.search(registro_principal=True)
   items = []
   for item in dicc_biblioteca:
-    #dicc_item = dict(item)
-    dicc_item = {}
-    dicc_item['numero_parte'] = dicc_numeros_parte[str(item['id_numero_parte'])]['numero_parte']
-    dicc_item['descripcion'] = dicc_numeros_parte[str(item['id_numero_parte'])]['descripcion']
-    for k in ['amef','empaque','instruccion_interna','plan_control','diagrama_flujo']:
-      dicc_item[k] = False if item[k] == None else True
-    items.append(dicc_item)
+    #if item['id_numero_parte'] in [3,6,9,12,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,406]:
+      #dicc_item = dict(item)
+      dicc_item = {}
+      dicc_item['numero_parte'] = dicc_numeros_parte[str(item['id_numero_parte'])]['numero_parte']
+      dicc_item['descripcion'] = dicc_numeros_parte[str(item['id_numero_parte'])]['descripcion']
+      for k in ['amef','empaque','instruccion_interna','plan_control','diagrama_flujo']:
+        dicc_item[k] = False if item[k] == None else True
+      items.append(dicc_item)
   anvil.server.task_state['progreso'] = "Terminado"
   anvil.server.task_state['items'] = items
   #return items
@@ -160,10 +161,11 @@ def obtener_biblioteca_virtual_2(datos):
   items = []
   
   for item in dicc_biblioteca:
-    dicc_item = {}
-    dicc_item['numero_parte'] = dicc_numeros_parte[str(item['id_numero_parte'])]['numero_parte']
-    dicc_item['descripcion'] = dicc_numeros_parte[str(item['id_numero_parte'])]['descripcion']
-    items.append(dicc_item)
+    if item['id_numero_parte'] in [3,6,9,12,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,406]:
+      dicc_item = {}
+      dicc_item['numero_parte'] = dicc_numeros_parte[str(item['id_numero_parte'])]['numero_parte']
+      dicc_item['descripcion'] = dicc_numeros_parte[str(item['id_numero_parte'])]['descripcion']
+      items.append(dicc_item)
   anvil.server.task_state['progreso'] = "Terminado"
   anvil.server.task_state['items'] = items
 
