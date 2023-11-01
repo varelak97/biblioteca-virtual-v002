@@ -1,0 +1,212 @@
+container:
+  type: ColumnPanel
+  properties: {col_widths: '{}'}
+components:
+- type: ColumnPanel
+  properties: {role: elevated-card, tooltip: '', border: '', foreground: '', visible: true,
+    wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
+    spacing_below: small, background: ''}
+  name: column_panel_titulo_modulo_calidad
+  layout_properties:
+    col_widths: {}
+    grid_position: PJIZKJ,PGRJRR
+  components:
+  - type: Label
+    properties: {role: headline, align: center, tooltip: '', border: '', foreground: 'theme:On
+        Primary', visible: true, text: 'BIBLIOTECA VIRTUAL
+
+        ', font_size: null, font: '', spacing_above: small, icon_align: left, spacing_below: small,
+      italic: false, background: 'theme:Primary', bold: true, underline: false, icon: ''}
+    name: label_titulo_modulo_calidad
+    layout_properties: {grid_position: 'ZZTEDQ,KYJIGJ'}
+- type: ColumnPanel
+  properties: {role: elevated-card, tooltip: '', border: '', foreground: '', visible: true,
+    wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
+    spacing_below: small, background: ''}
+  name: card_data_grid_biblioteca
+  layout_properties: {grid_position: 'XRIKFL,FVEMGO', full_width_row: true, width: 1197}
+  components:
+  - type: Button
+    properties: {role: elevated-button, align: center, tooltip: '', border: '', enabled: true,
+      foreground: '', visible: true, text: ACTUALIZAR, font_size: null, font: '',
+      spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false, icon: 'fa:refresh'}
+    name: button_actualizar
+    layout_properties: {grid_position: 'IYJPUU,FDBFNC'}
+    event_bindings: {click: button_actualizar_click}
+  - type: DataGrid
+    properties:
+      role: tonal-data-grid
+      columns:
+      - {id: AZLEHW, title: NÚMERO DE PARTE, data_key: numero_parte, $$hashKey: 'object:27563',
+        width: '200'}
+      - {id: BSAFNP, title: DESCRIPCIÓN ENSEL, data_key: descripcion_ensel, $$hashKey: 'object:27564',
+        width: ''}
+      - {id: BYKIZK, title: AMEF, data_key: amef, $$hashKey: 'object:27565', width: '150'}
+      - {id: XNFKAC, title: INSTRUCCIÓN DE EMPAQUE, data_key: empaque, $$hashKey: 'object:27602',
+        width: '150'}
+      - {id: JGIJGE, title: INSTRUCCIÓN INTERNA, data_key: instruccion_interna, $$hashKey: 'object:27604',
+        width: '150'}
+      - {id: CJLKZM, title: PLAN DE CONTROL, data_key: plan_control, $$hashKey: 'object:27606',
+        width: '150'}
+      - {id: DRDGCI, title: DIAGRAMA DE FLUJO, data_key: diagrama_flujo, $$hashKey: 'object:27608',
+        width: '150'}
+      - {id: KEPVLM, data_key: '', title: '', width: '80'}
+      auto_header: true
+      tooltip: ''
+      border: ''
+      foreground: ''
+      rows_per_page: 20
+      visible: true
+      wrap_on: never
+      show_page_controls: true
+      spacing_above: small
+      spacing_below: small
+      background: ''
+    name: data_grid_registros_biblioteca_virtual
+    layout_properties: {grid_position: 'SLNEEE,IGZKWY', full_width_row: true}
+    components:
+    - type: DataRowPanel
+      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+        auto_display_data: true, visible: true, item: null, font_size: null, font: '',
+        spacing_above: none, spacing_below: none, italic: false, background: 'theme:Outline',
+        bold: false, underline: false}
+      name: data_row_panel_1
+      layout_properties: {pinned: true}
+      components:
+      - type: TextBox
+        properties: {role: outlined, align: center, hide_text: false, tooltip: '',
+          placeholder: FILTRO..., border: '', enabled: true, foreground: '', visible: true,
+          text: '', font_size: null, font: '', spacing_above: small, type: text, spacing_below: small,
+          italic: false, background: 'theme:On Primary', bold: false, underline: false}
+        name: text_box_filtro_numero_parte
+        layout_properties: {column: AZLEHW}
+        event_bindings: {change: text_box_filtro_numero_parte_change}
+      - type: TextBox
+        properties: {role: outlined, align: center, hide_text: false, tooltip: '',
+          placeholder: FILTRO..., border: '', enabled: true, foreground: '', visible: true,
+          text: '', font_size: null, font: '', spacing_above: small, type: text, spacing_below: small,
+          italic: false, background: 'theme:On Primary', bold: false, underline: false}
+        name: text_box_filtro_descripcion
+        layout_properties: {column: BSAFNP}
+        event_bindings: {change: text_box_filtro_descripcion_change}
+      - type: DropDown
+        properties:
+          role: outlined
+          align: full
+          tooltip: ''
+          placeholder: -- ELEGIR --
+          border: ''
+          enabled: true
+          foreground: ''
+          items: [SUBIDO, PENDIENTE]
+          visible: true
+          font_size: null
+          font: ''
+          spacing_above: small
+          spacing_below: small
+          italic: false
+          background: theme:On Primary
+          bold: false
+          underline: false
+          include_placeholder: true
+        name: drop_down_filtro_amef
+        layout_properties: {column: BYKIZK}
+        event_bindings: {change: drop_down_filtro_amef_change}
+      - type: DropDown
+        properties:
+          role: outlined
+          align: full
+          tooltip: ''
+          placeholder: -- ELEGIR --
+          border: ''
+          enabled: true
+          foreground: ''
+          items: [SUBIDO, PENDIENTE]
+          visible: true
+          font_size: null
+          font: ''
+          spacing_above: small
+          spacing_below: small
+          italic: false
+          background: theme:On Primary
+          bold: false
+          underline: false
+          include_placeholder: true
+        name: drop_down_filtro_empaque
+        layout_properties: {column: XNFKAC}
+        event_bindings: {change: drop_down_filtro_empaque_change}
+      - type: DropDown
+        properties:
+          role: outlined
+          align: full
+          tooltip: ''
+          placeholder: -- ELEGIR --
+          border: ''
+          enabled: true
+          foreground: ''
+          items: [SUBIDO, PENDIENTE]
+          visible: true
+          font_size: null
+          font: ''
+          spacing_above: small
+          spacing_below: small
+          italic: false
+          background: theme:On Primary
+          bold: false
+          underline: false
+          include_placeholder: true
+        name: drop_down_filtro_instruccion_interna
+        layout_properties: {column: JGIJGE}
+        event_bindings: {change: drop_down_filtro_instruccion_interna_change}
+      - type: DropDown
+        properties:
+          role: outlined
+          align: full
+          tooltip: ''
+          placeholder: -- ELEGIR --
+          border: ''
+          enabled: true
+          foreground: ''
+          items: [SUBIDO, PENDIENTE]
+          visible: true
+          font_size: null
+          font: ''
+          spacing_above: small
+          spacing_below: small
+          italic: false
+          background: theme:On Primary
+          bold: false
+          underline: false
+          include_placeholder: true
+        name: drop_down_filtro_plan_control
+        layout_properties: {column: CJLKZM}
+        event_bindings: {change: drop_down_filtro_plan_control_change}
+      - type: DropDown
+        properties:
+          role: outlined
+          align: full
+          tooltip: ''
+          placeholder: -- ELEGIR --
+          border: ''
+          enabled: true
+          foreground: ''
+          items: [SUBIDO, PENDIENTE]
+          visible: true
+          font_size: null
+          font: ''
+          spacing_above: small
+          spacing_below: small
+          italic: false
+          background: theme:On Primary
+          bold: false
+          underline: false
+          include_placeholder: true
+        name: drop_down_filtro_diagrama_flujo
+        layout_properties: {column: DRDGCI}
+        event_bindings: {change: drop_down_filtro_diagrama_flujo_change}
+    - type: RepeatingPanel
+      properties: {spacing_above: none, spacing_below: none, item_template: BIBLIOTECAVIRTUAL_PRODUCCION_REGISTROS.RowTemplate2}
+      name: repeating_panel_biblioteca
+      layout_properties: {}
+is_package: true

@@ -1,0 +1,23 @@
+is_package: true
+container: {type: DataRowPanel}
+components:
+- name: label_marca_temporal
+  properties: {align: center}
+  type: Label
+  layout_properties: {column: JKSDUP}
+  data_bindings:
+  - {property: text, code: 'self.item[''marca_temporal'']', writeback: false}
+- name: label_usuario_erp
+  properties: {align: center}
+  type: Label
+  layout_properties: {column: VJQQOR}
+  data_bindings:
+  - {property: text, code: 'self.item[''usuario_erp'']', writeback: false}
+- name: link_documento
+  properties: {align: center}
+  type: Link
+  layout_properties: {column: OJLQEN}
+  data_bindings:
+  - {property: text, code: 'self.item[''nombre_file'']', writeback: false}
+data_bindings:
+- {property: tag, code: 'self.item[''id'']', writeback: false}
