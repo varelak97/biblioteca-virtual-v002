@@ -50,8 +50,9 @@ class BIBLIOTECAVIRTUAL_PRODUCCION_REGISTROS(BIBLIOTECAVIRTUAL_PRODUCCION_REGIST
       #self.datos['recargar_registros'] = False
   
   def visualizar_historial(self, datos, **event_args):
+    self.datos.update(**datos)
     alert(
-      BIBLIOTECAVIRTUAL_PRODUCCION_HISTORIAL(datos['id_registro_entrada']),
+      BIBLIOTECAVIRTUAL_PRODUCCION_HISTORIAL(self.datos),
       title = f"HISTORIAL DE CARGA DE DOCUMENTOS:\n{datos['numero_parte']} {datos['descripcion']}",
       buttons = [],
       large = True

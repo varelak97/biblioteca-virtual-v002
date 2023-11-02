@@ -9,7 +9,7 @@ class RowTemplate2(RowTemplate2Template):
   equipo_de_trabajo = []
   def __init__(self, **properties):
     self.init_components(**properties)
-
+    
   def ver_documento(self, clave):
     self.parent.parent.parent.parent.raise_event(
         'x-visualizar_archivo',
@@ -59,3 +59,7 @@ class RowTemplate2(RowTemplate2Template):
         'descripcion': self.label_descripcion_ensel.text
       }
     )
+
+  def form_show(self, **event_args):
+    if self.parent.parent.parent.parent.datos['id_usuario_erp'] in [1,18,4,5,7,9,16]:
+      self.button_historial.visible = True

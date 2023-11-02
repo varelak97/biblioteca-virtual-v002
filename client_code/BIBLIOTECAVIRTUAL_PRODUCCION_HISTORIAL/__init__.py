@@ -7,24 +7,34 @@ from anvil.tables import app_tables
 from ..BIBLIOTECAVIRTUAL_PRODUCCION_HISTORIAL_VISOR import BIBLIOTECAVIRTUAL_PRODUCCION_HISTORIAL_VISOR
 
 class BIBLIOTECAVIRTUAL_PRODUCCION_HISTORIAL(BIBLIOTECAVIRTUAL_PRODUCCION_HISTORIALTemplate):
-  def __init__(self, id_registro_entrada, **properties):
+  datos = {}
+  def __init__(self, datos, **properties):
     self.init_components(**properties)
-
+    self.datos = datos
     self.set_event_handler('x-ver_documento_viejo', self.ver_documento_viejo)
     self.repeating_panel_amef.items = []
     self.repeating_panel_instrucciones_empaque.items = []
     self.repeating_panel_instrucciones_internas.items = []
     self.repeating_panel_plan_control.items = []
     self.repeating_panel_diagrama_flujo.items = []
-
-    datos = anvil.server.call('obtener_historial', id_registro_entrada)
-    print(datos)
+    datos = anvil.server.call('obtener_historial', datos['id_registro_entrada'])
     self.label_fecha_alta.text = datos['ALTA']
     self.repeating_panel_amef.items = datos['amef']
     self.repeating_panel_instrucciones_empaque.items = datos['empaque']
     self.repeating_panel_instrucciones_internas.items = datos['instruccion_interna']
     self.repeating_panel_plan_control.items = datos['plan_control']
     self.repeating_panel_diagrama_flujo.items = datos['diagrama_flujo']
+    
+    if self.datos['id_usuario_erp'] in [1,18,7, 5]:
+      self.flow_panel_amef.visible = True
+    if self.datos['id_usuario_erp'] in [1,18,7, 4]:
+      self.flow_panel_instrucciones_empaque.visible = True
+    if self.datos['id_usuario_erp'] in [1,18,7, 16]:
+      self.flow_panel_instrucciones_internas.visible = True
+    if self.datos['id_usuario_erp'] in [1,18,7, 9]:
+      self.flow_panel_plan_control.visible = True
+    if self.datos['id_usuario_erp'] in [1,18,7, 5]:
+      self.flow_panel_diagrama_flujo.visible = True
 
   def ver_documento_viejo(self, datos, **event_args):
     if datos['clave'] == "amef":
