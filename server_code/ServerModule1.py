@@ -215,7 +215,7 @@ def registro_documentos_numero_parte(numero_parte):
   return app_tables.produccion_bibliotecavirtual_registros.get(id_numero_parte=id_numero_parte, registro_principal=True)
 
 @anvil.server.callable
-def obtener_historial(numero_parte):
+def obtener_historial(id_registro_entrada):
   dicc_empleados = {str(r['id_registro_empleado']): r['nombre_completo'] for r in app_tables.rh_empleados_infobase.search(registro_principal=True)}
   dicc_usuarios_erp = {str(r['id_registro_usuario']): dicc_empleados[str(r['id_registro_empleado'])] for r in app_tables.sistemas_usuarios_erp_registro.search(registro_principal=True)}
   
@@ -228,20 +228,17 @@ def obtener_historial(numero_parte):
   }
   datos = {k: [] for k in dicc_claves.keys()}
   
-  for r in app_tables.produccion_bibliotecavirtual_registros.search(registro_principal=True):
+  for r in app_tables.produccion_bibliotecavirtual_registros.search(registro_principal=True, id_registro_entrada=id_registro_entrada):
     if "Incorporación" in r['operacion']:
-      datos['fecha_alta']: str(r['marca_temporal'])[0:19]
-    else:
-      for k, v in dicc_claves.items():
-        if v in r['operacion']:
-          datos[k].append(
-            {
-              'id_item': len(datos[k]) + 1,
-              'marca_temporal': str(r['marca_temporal'])[0:19],
-              'usuario_registrador': dicc_usuarios_erp[str(r['id_usuario_registrador'])],
-              'nombre_documento': r[k].name,
-              'archivo': r[k]
-            }
-          )
-          break
+      datos['ALTA']: str(r['marca_temporal'])[0:19]
+    elif 'AMEF' in r['operacion']:
+      datos['AMEF'].append(
+        {
+          'id_item': len(datos['AMEF']),
+          'marca_temporal': str(r['marca_temporal'])[0:19],
+          'usuario_registrador': dicc_usuarios_erp[str(r['id_usuario_registrador'])],
+          'nombre_documento': r['amef'].name,
+          'archivo': r['amef']
+        }
+      )
   return datos

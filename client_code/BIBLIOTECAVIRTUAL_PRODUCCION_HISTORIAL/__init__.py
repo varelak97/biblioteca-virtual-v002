@@ -9,15 +9,17 @@ class BIBLIOTECAVIRTUAL_PRODUCCION_HISTORIAL(BIBLIOTECAVIRTUAL_PRODUCCION_HISTOR
   def __init__(self, id_registro_entrada, **properties):
     self.init_components(**properties)
     self.repeating_panel_amef.items = []
-    self.repeating_panel_instruccion_empaque.items = []
-    self.repeating_panel_instruccion_interna.items = []
+    self.repeating_panel_instrucciones_empaque.items = []
+    self.repeating_panel_instrucciones_internas.items = []
     self.repeating_panel_plan_control.items = []
     self.repeating_panel_diagrama_flujo.items = []
 
     datos = anvil.server.call('obtener_historial', id_registro_entrada)
+    print(datos)
+    self.label_fecha_alta.text = datos['ALTA']
     self.repeating_panel_amef.items = datos['amef']
-    self.repeating_panel_instruccion_empaque.items = datos['empaque']
-    self.repeating_panel_instruccion_interna.items = datos['instruccion_interna']
+    self.repeating_panel_instrucciones_empaque.items = datos['empaque']
+    self.repeating_panel_instrucciones_internas.items = datos['instruccion_interna']
     self.repeating_panel_plan_control.items = datos['plan_control']
     self.repeating_panel_diagrama_flujo.items = datos['diagrama_flujo']
 

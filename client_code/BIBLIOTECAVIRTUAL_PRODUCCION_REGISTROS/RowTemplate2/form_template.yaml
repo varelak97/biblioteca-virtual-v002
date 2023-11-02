@@ -115,10 +115,11 @@ components:
     - {property: checked, code: 'self.item[''diagrama_flujo'']', writeback: true}
   event_bindings: {click: link_diagrama_flujo_click}
 - name: button_historial
-  properties: {text: '', icon: 'fa:history', role: elevated-button, visible: false}
+  properties: {text: '', icon: 'fa:history', role: elevated-button, visible: true}
   type: Button
   layout_properties: {column: KEPVLM}
-  event_bindings: {click: button_acciones_click}
+  event_bindings: {click: button_historial_click}
+  data_bindings: []
 is_package: true
 data_bindings:
-- {property: tag, code: 'self.item[''id_registro_entrada'']', writeback: false}
+- {property: tag, code: '"hola, alfredo!"', writeback: false}
