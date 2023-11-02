@@ -20,7 +20,7 @@ components:
   type: Link
   layout_properties: {column: OJLQEN}
   data_bindings:
-  - {property: text, code: 'self.item[''nombre_file'']', writeback: false}
+  - {property: text, code: 'self.item[''nombre_documento'']', writeback: false}
   event_bindings: {click: link_documento_click}
 data_bindings:
 - {property: tag, code: 'self.item[''archivo'']', writeback: false}

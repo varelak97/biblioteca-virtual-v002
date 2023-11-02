@@ -226,19 +226,61 @@ def obtener_historial(id_registro_entrada):
     'plan_control': 'PLAN DE CONTROL',
     'diagrama_flujo': 'DIAGRAMA DE FLUJO'
   }
-  datos = {k: [] for k in dicc_claves.keys()}
+  datos = {'ALTA': ""}
+  datos.update(**{k: [] for k in dicc_claves.keys()})
   
   for r in app_tables.produccion_bibliotecavirtual_registros.search(registro_principal=True, id_registro_entrada=id_registro_entrada):
+    print(dict(r))
     if "Incorporación" in r['operacion']:
-      datos['ALTA']: str(r['marca_temporal'])[0:19]
+      datos['ALTA'] = str(r['marca_temporal'])[0:19]
     elif 'AMEF' in r['operacion']:
-      datos['AMEF'].append(
+      datos['amef'].append(
         {
-          'id_item': len(datos['AMEF']),
+          'id_item': len(datos['amef']),
           'marca_temporal': str(r['marca_temporal'])[0:19],
-          'usuario_registrador': dicc_usuarios_erp[str(r['id_usuario_registrador'])],
+          'usuario_erp': dicc_usuarios_erp[str(r['id_usuario_registrador'])],
           'nombre_documento': r['amef'].name,
           'archivo': r['amef']
+        }
+      )
+    elif 'INSTRUCCIÓN DE EMPAQUE' in r['operacion']:
+      datos['empaque'].append(
+        {
+          'id_item': len(datos['empaque']),
+          'marca_temporal': str(r['marca_temporal'])[0:19],
+          'usuario_erp': dicc_usuarios_erp[str(r['id_usuario_registrador'])],
+          'nombre_documento': r['empaque'].name,
+          'archivo': r['empaque']
+        }
+      )
+    elif 'INSTRUCCIÓN INTERNA' in r['operacion']:
+      datos['instruccion_interna'].append(
+        {
+          'id_item': len(datos['instruccion_interna']),
+          'marca_temporal': str(r['marca_temporal'])[0:19],
+          'usuario_erp': dicc_usuarios_erp[str(r['id_usuario_registrador'])],
+          'nombre_documento': r['instruccion_interna'].name,
+          'archivo': r['instruccion_interna']
+        }
+      )
+    elif 'PLAN DE CONTROL' in r['operacion']:
+      datos['plan_control'].append(
+        {
+          'id_item': len(datos['plan_control']),
+          'marca_temporal': str(r['marca_temporal'])[0:19],
+          'usuario_erp': dicc_usuarios_erp[str(r['id_usuario_registrador'])],
+          'nombre_documento': r['plan_control'].name,
+          'archivo': r['plan_control']
+        }
+      )
+    elif 'DIAGRAMA DE FLUJO' in r['operacion']:
+      datos['diagrama_flujo'].append(
+        {
+          'id_item': len(datos['diagrama_flujo']),
+          'marca_temporal': str(r['marca_temporal'])[0:19],
+          'usuario_erp': dicc_usuarios_erp[str(r['id_usuario_registrador'])],
+          'nombre_documento': r['diagrama_flujo'].name,
+          'archivo': r['diagrama_flujo']
         }
       )
   return datos

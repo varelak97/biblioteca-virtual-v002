@@ -51,10 +51,7 @@ class RowTemplate2(RowTemplate2Template):
       Notification("No hay documento de DIAGRAMA DE FLUJO almacenado ni cuentas con privilegio para ingresar uno nuevo.", style="danger", timeout=3).show()
 
   def button_historial_click(self, **event_args):
-    Notification(f"{self.tag}").show()
-    """
     self.parent.parent.parent.parent.raise_event(
       'x-visualizar_historial',
-      id_registro_entrada = self.tag
+      id_registro_entrada = int(self.label_id_registro_entrada.text)
     )
-    """

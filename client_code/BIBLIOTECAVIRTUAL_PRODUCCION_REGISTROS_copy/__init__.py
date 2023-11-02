@@ -83,7 +83,6 @@ class BIBLIOTECAVIRTUAL_PRODUCCION_REGISTROS_copy(BIBLIOTECAVIRTUAL_PRODUCCION_R
       ban_aux = True if self.drop_downs[i].selected_value == "SUBIDO" else False if self.drop_downs[i].selected_value == "PENDIENTE" else None
       if ban_aux != None:
         items = [item for item in items if bool(item[self.claves[i]])==ban_aux]
-    print(items)
     self.repeating_panel_biblioteca.items = items
 
   def text_box_filtro_numero_parte_change(self, **event_args):

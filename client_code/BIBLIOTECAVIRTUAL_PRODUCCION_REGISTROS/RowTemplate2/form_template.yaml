@@ -120,6 +120,11 @@ components:
   layout_properties: {column: KEPVLM}
   event_bindings: {click: button_historial_click}
   data_bindings: []
+- name: label_id_registro_entrada
+  properties: {visible: false}
+  type: Label
+  layout_properties: {column: KEPVLM}
+  data_bindings:
+  - {property: text, code: 'self.item[''id_registro_entrada'']', writeback: false}
 is_package: true
-data_bindings:
-- {property: tag, code: '"hola, alfredo!"', writeback: false}
+data_bindings: []
