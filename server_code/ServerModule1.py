@@ -218,3 +218,30 @@ def registro_documentos_numero_parte(numero_parte):
 def obtener_historial(numero_parte):
   dicc_empleados = {str(r['id_registro_empleado']): r['nombre_completo'] for r in app_tables.rh_empleados_infobase.search(registro_principal=True)}
   dicc_usuarios_erp = {str(r['id_registro_usuario']): dicc_empleados[str(r['id_registro_empleado'])] for r in app_tables.sistemas_usuarios_erp_registro.search(registro_principal=True)}
+  
+  dicc_claves = {
+    'amef': 'AMEF',
+    'empaque': 'INSTRUCCIÓN DE EMPAQUE',
+    'instruccion_interna': 'INSTRUCCIÓN INTERNA',
+    'plan_control': 'PLAN DE CONTROL',
+    'diagrama_flujo': 'DIAGRAMA DE FLUJO'
+  }
+  datos = {k: [] for k in dicc_claves.keys()}
+  
+  for r in app_tables.produccion_bibliotecavirtual_registros.search(registro_principal=True):
+    if "Incorporación" in r['operacion']:
+      datos['fecha_alta']: str(r['marca_temporal'])[0:19]
+    else:
+      for k, v in dicc_claves.items():
+        if v in r['operacion']:
+          datos[k].append(
+            {
+              'id_item': len(datos[k]) + 1,
+              'marca_temporal': str(r['marca_temporal'])[0:19],
+              'usuario_registrador': dicc_usuarios_erp[str(r['id_usuario_registrador'])],
+              'nombre_documento': r[k].name,
+              'archivo': r[k]
+            }
+          )
+          break
+  return datos

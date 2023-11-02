@@ -1,5 +1,7 @@
 is_package: true
-container: {type: DataRowPanel}
+container:
+  type: DataRowPanel
+  properties: {underline: false}
 components:
 - name: label_marca_temporal
   properties: {align: center}
@@ -19,5 +21,6 @@ components:
   layout_properties: {column: OJLQEN}
   data_bindings:
   - {property: text, code: 'self.item[''nombre_file'']', writeback: false}
+  event_bindings: {click: link_documento_click}
 data_bindings:
-- {property: tag, code: 'self.item[''id'']', writeback: false}
+- {property: tag, code: 'self.item[''archivo'']', writeback: false}

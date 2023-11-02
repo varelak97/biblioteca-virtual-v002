@@ -20,3 +20,7 @@ class BIBLIOTECAVIRTUAL_PRODUCCION_HISTORIAL(BIBLIOTECAVIRTUAL_PRODUCCION_HISTOR
     self.repeating_panel_instruccion_interna.items = datos['instruccion_interna']
     self.repeating_panel_plan_control.items = datos['plan_control']
     self.repeating_panel_diagrama_flujo.items = datos['diagrama_flujo']
+
+  def ennumerar_items(self, items):
+    for item in items:
+      item['id']

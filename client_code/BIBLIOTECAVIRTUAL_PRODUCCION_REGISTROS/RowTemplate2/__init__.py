@@ -4,7 +4,7 @@ import anvil.server
 import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
-from ..BIBLIOTECAVIRTUAL_PRODUCCION_HISTORIAL import BIBLIOTECAVIRTUAL_PRODUCCION_HISTORIAL
+#from ..BIBLIOTECAVIRTUAL_PRODUCCION_HISTORIAL import BIBLIOTECAVIRTUAL_PRODUCCION_HISTORIAL
 
 class RowTemplate2(RowTemplate2Template):
   equipo_de_trabajo = []
@@ -52,8 +52,11 @@ class RowTemplate2(RowTemplate2Template):
       Notification("No hay documento de DIAGRAMA DE FLUJO almacenado ni cuentas con privilegio para ingresar uno nuevo.", style="danger", timeout=3).show()
 
   def button_acciones_click(self, **event_args):
+    """
     alert(
       content=BIBLIOTECAVIRTUAL_PRODUCCION_HISTORIAL(self.tag),
       title=f"HISTORIAL DE CAMBIOS\n{self.label_numero_parte.text}",
       large=True
     )
+    """
+    pass
