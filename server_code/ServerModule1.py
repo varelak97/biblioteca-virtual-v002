@@ -139,6 +139,7 @@ def obtener_biblioteca_virtual(datos):
     #if item['id_numero_parte'] in [3,6,9,12,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,406]:
       #dicc_item = dict(item)
       dicc_item = {}
+      dicc_item['id_registro_entrada'] = item['id_registro_entrada']
       dicc_item['numero_parte'] = dicc_numeros_parte[str(item['id_numero_parte'])]['numero_parte']
       dicc_item['descripcion'] = dicc_numeros_parte[str(item['id_numero_parte'])]['descripcion']
       for k in ['amef','empaque','instruccion_interna','plan_control','diagrama_flujo']:
@@ -212,3 +213,7 @@ def responsables_documentos():
 def registro_documentos_numero_parte(numero_parte):
   id_numero_parte = obtener_id_numero_parte(numero_parte)
   return app_tables.produccion_bibliotecavirtual_registros.get(id_numero_parte=id_numero_parte, registro_principal=True)
+
+@anvil.server.callable
+def obtener_historial(numero_parte):
+  pass

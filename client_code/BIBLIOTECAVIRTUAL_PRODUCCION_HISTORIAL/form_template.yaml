@@ -20,7 +20,7 @@ components:
         - {id: JKSDUP, title: MARCA TEMPORAL, data_key: marca_temporal, width: '120'}
         - {id: VJQQOR, title: USUARIO REGISTRADOR, data_key: usuario_registrador,
           width: '300'}
-        - {id: OJLQEN, title: DOCUMENTO, data_key: amef, width: ''}
+        - {id: OJLQEN, title: DOCUMENTO, data_key: documento, width: ''}
         role: tonal-data-grid
       type: DataGrid
       components:
@@ -48,7 +48,7 @@ components:
         - {id: JKSDUP, title: MARCA TEMPORAL, data_key: marca_temporal, width: '120'}
         - {id: VJQQOR, title: USUARIO REGISTRADOR, data_key: usuario_registrador,
           width: '300'}
-        - {id: OJLQEN, title: DOCUMENTO, data_key: amef, width: ''}
+        - {id: OJLQEN, title: DOCUMENTO, data_key: documento, width: ''}
         role: tonal-data-grid
       type: DataGrid
       layout_properties: {grid_position: 'EIUTPQ,CTQWPN'}
@@ -76,7 +76,7 @@ components:
         - {id: JKSDUP, title: MARCA TEMPORAL, data_key: marca_temporal, width: '120'}
         - {id: VJQQOR, title: USUARIO REGISTRADOR, data_key: usuario_registrador,
           width: '300'}
-        - {id: OJLQEN, title: DOCUMENTO, data_key: amef, width: ''}
+        - {id: OJLQEN, title: DOCUMENTO, data_key: documento, width: ''}
         role: tonal-data-grid
       type: DataGrid
       layout_properties: {grid_position: 'EIUTPQ,CTQWPN'}
@@ -104,7 +104,7 @@ components:
         - {id: JKSDUP, title: MARCA TEMPORAL, data_key: marca_temporal, width: '120'}
         - {id: VJQQOR, title: USUARIO REGISTRADOR, data_key: usuario_registrador,
           width: '300'}
-        - {id: OJLQEN, title: DOCUMENTO, data_key: amef, width: ''}
+        - {id: OJLQEN, title: DOCUMENTO, data_key: documento, width: ''}
         role: tonal-data-grid
       type: DataGrid
       layout_properties: {grid_position: 'EIUTPQ,CTQWPN'}
@@ -132,7 +132,7 @@ components:
         - {id: JKSDUP, title: MARCA TEMPORAL, data_key: marca_temporal, width: '120'}
         - {id: VJQQOR, title: USUARIO REGISTRADOR, data_key: usuario_registrador,
           width: '300'}
-        - {id: OJLQEN, title: DOCUMENTO, data_key: amef, width: ''}
+        - {id: OJLQEN, title: DOCUMENTO, data_key: documento, width: ''}
         role: tonal-data-grid
       type: DataGrid
       layout_properties: {grid_position: 'EIUTPQ,CTQWPN'}
