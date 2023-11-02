@@ -114,7 +114,7 @@ components:
     data_bindings:
     - {property: checked, code: 'self.item[''diagrama_flujo'']', writeback: true}
   event_bindings: {click: link_diagrama_flujo_click}
-- name: button_acciones
+- name: button_historial
   properties: {text: '', icon: 'fa:history', role: elevated-button, visible: false}
   type: Button
   layout_properties: {column: KEPVLM}

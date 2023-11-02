@@ -216,4 +216,5 @@ def registro_documentos_numero_parte(numero_parte):
 
 @anvil.server.callable
 def obtener_historial(numero_parte):
-  pass
+  dicc_empleados = {str(r['id_registro_empleado']): r['nombre_completo'] for r in app_tables.rh_empleados_infobase.search(registro_principal=True)}
+  dicc_usuarios_erp = {str(r['id_registro_usuario']): dicc_empleados[str(r['id_registro_empleado'])] for r in app_tables.sistemas_usuarios_erp_registro.search(registro_principal=True)}

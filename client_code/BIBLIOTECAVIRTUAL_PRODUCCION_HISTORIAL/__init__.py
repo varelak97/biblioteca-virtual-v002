@@ -6,8 +6,17 @@ import anvil.tables.query as q
 from anvil.tables import app_tables
 
 class BIBLIOTECAVIRTUAL_PRODUCCION_HISTORIAL(BIBLIOTECAVIRTUAL_PRODUCCION_HISTORIALTemplate):
-  def __init__(self, **properties):
-    # Set Form properties and Data Bindings.
+  def __init__(self, id_registro_entrada, **properties):
     self.init_components(**properties)
+    self.repeating_panel_amef.items = []
+    self.repeating_panel_instruccion_empaque.items = []
+    self.repeating_panel_instruccion_interna.items = []
+    self.repeating_panel_plan_control.items = []
+    self.repeating_panel_diagrama_flujo.items = []
 
-    # Any code you write here will run before the form opens.
+    datos = anvil.server.call('obtener_historial', id_registro_entrada)
+    self.repeating_panel_amef.items = datos['amef']
+    self.repeating_panel_instruccion_empaque.items = datos['empaque']
+    self.repeating_panel_instruccion_interna.items = datos['instruccion_interna']
+    self.repeating_panel_plan_control.items = datos['plan_control']
+    self.repeating_panel_diagrama_flujo.items = datos['diagrama_flujo']
