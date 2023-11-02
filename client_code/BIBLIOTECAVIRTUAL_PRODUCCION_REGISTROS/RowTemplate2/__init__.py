@@ -53,5 +53,9 @@ class RowTemplate2(RowTemplate2Template):
   def button_historial_click(self, **event_args):
     self.parent.parent.parent.parent.raise_event(
       'x-visualizar_historial',
-      id_registro_entrada = int(self.label_id_registro_entrada.text)
+      datos = {
+        'id_registro_entrada': int(self.label_id_registro_entrada.text),
+        'numero_parte': self.label_numero_parte.text,
+        'descripcion': self.label_descripcion_ensel.text
+      }
     )

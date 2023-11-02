@@ -22,5 +22,11 @@ components:
   data_bindings:
   - {property: text, code: 'self.item[''nombre_documento'']', writeback: false}
   event_bindings: {click: link_documento_click}
+- name: label_id_item
+  properties: {visible: true, align: center}
+  type: Label
+  layout_properties: {column: ZFZLZP}
+  data_bindings:
+  - {property: text, code: 'self.item[''id_item''] + 1', writeback: false}
 data_bindings:
 - {property: tag, code: 'self.item[''archivo'']', writeback: false}

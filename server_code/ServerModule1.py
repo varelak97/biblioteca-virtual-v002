@@ -229,7 +229,7 @@ def obtener_historial(id_registro_entrada):
   datos = {'ALTA': ""}
   datos.update(**{k: [] for k in dicc_claves.keys()})
   
-  for r in app_tables.produccion_bibliotecavirtual_registros.search(registro_principal=True, id_registro_entrada=id_registro_entrada):
+  for r in app_tables.produccion_bibliotecavirtual_registros.search(id_registro_entrada=id_registro_entrada):
     print(dict(r))
     if "Incorporación" in r['operacion']:
       datos['ALTA'] = str(r['marca_temporal'])[0:19]
