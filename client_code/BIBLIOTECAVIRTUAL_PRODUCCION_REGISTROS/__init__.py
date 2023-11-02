@@ -7,20 +7,23 @@ from anvil.tables import app_tables
 from datetime import datetime
 from time import sleep
 from ..BIBLIOTECAVIRTUAL_PRODUCCION_VISORARCHIVOS import BIBLIOTECAVIRTUAL_PRODUCCION_VISORARCHIVOS
-
+from ..BIBLIOTECAVIRTUAL_PRODUCCION_HISTORIAL import BIBLIOTECAVIRTUAL_PRODUCCION_HISTORIAL
+from ..BIBLIOTECAVIRTUAL_PRODUCCION_HISTORIAL_VISOR import BIBLIOTECAVIRTUAL_PRODUCCION_HISTORIAL_VISOR
 
 class BIBLIOTECAVIRTUAL_PRODUCCION_REGISTROS(BIBLIOTECAVIRTUAL_PRODUCCION_REGISTROSTemplate):
   datos = {}
   biblioteca = []
   claves = []
   drop_downs = []
-  
+
   def __init__(self, datos, **properties):
     self.init_components(**properties)
     self.repeating_panel_biblioteca.items = []
     self.datos = datos
     self.set_event_handler('x-subir_archivo', self.subir_archivo)
     self.set_event_handler('x-visualizar_archivo', self.visualizar_archivo)
+    self.set_event_handler('x-visualizar_historial', self.visualizar_historial)
+    
     self.claves = ["amef", "empaque", "instruccion_interna", "plan_control", "diagrama_flujo"]
     self.drop_downs = [self.drop_down_filtro_amef, self.drop_down_filtro_empaque, self.drop_down_filtro_instruccion_interna, self.drop_down_filtro_plan_control, self.drop_down_filtro_diagrama_flujo]
     self.button_actualizar_click()
@@ -46,6 +49,14 @@ class BIBLIOTECAVIRTUAL_PRODUCCION_REGISTROS(BIBLIOTECAVIRTUAL_PRODUCCION_REGIST
       self.button_actualizar_click()
       #self.datos['recargar_registros'] = False
   
+  def visualizar_historial(self, datos, **event_args):
+    alert(
+      BIBLIOTECAVIRTUAL_PRODUCCION_HISTORIAL(datos['id_registro_entrada']),
+      title = f"HISTORIAL DE CARGA DE DOCUMENTOS:\n{datos['numero_parte']} {datos['descripcion']}",
+      buttons = [],
+      large = True
+    )
+
   def button_actualizar_click(self, **event_args):
     self.repeating_panel_biblioteca.items = []
     self.datos['marca_temporal'] = datetime.now()
@@ -67,17 +78,16 @@ class BIBLIOTECAVIRTUAL_PRODUCCION_REGISTROS(BIBLIOTECAVIRTUAL_PRODUCCION_REGIST
       items = [item for item in items if str(self.text_box_filtro_numero_parte.text).upper() in str(item['numero_parte']).upper()]
     if len(self.text_box_filtro_descripcion.text) > 0:
       items = [item for item in items if str(self.text_box_filtro_descripcion.text).upper() in str(item['descripcion']).upper()]
-    
+
     for i in range(len(self.claves)):
       ban_aux = True if self.drop_downs[i].selected_value == "SUBIDO" else False if self.drop_downs[i].selected_value == "PENDIENTE" else None
       if ban_aux != None:
         items = [item for item in items if bool(item[self.claves[i]])==ban_aux]
-      
     self.repeating_panel_biblioteca.items = items
-  
+
   def text_box_filtro_numero_parte_change(self, **event_args):
     self.filtros()
-  
+
   def text_box_filtro_descripcion_change(self, **event_args):
     self.filtros()
 

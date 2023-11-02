@@ -51,6 +51,7 @@ components:
         width: '150'}
       - {id: DRDGCI, title: DIAGRAMA DE FLUJO, data_key: diagrama_flujo, $$hashKey: 'object:27608',
         width: '150'}
+      - {id: KEPVLM, data_key: '', title: '', width: '80'}
       auto_header: true
       tooltip: ''
       border: ''

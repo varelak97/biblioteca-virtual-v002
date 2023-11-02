@@ -240,7 +240,8 @@ def obtener_historial(id_registro_entrada):
           'marca_temporal': str(r['marca_temporal'])[0:19],
           'usuario_erp': dicc_usuarios_erp[str(r['id_usuario_registrador'])],
           'nombre_documento': r['amef'].name,
-          'archivo': r['amef']
+          'archivo': r['amef'],
+          'clave': 'amef'
         }
       )
     elif 'INSTRUCCIÓN DE EMPAQUE' in r['operacion']:
@@ -250,7 +251,8 @@ def obtener_historial(id_registro_entrada):
           'marca_temporal': str(r['marca_temporal'])[0:19],
           'usuario_erp': dicc_usuarios_erp[str(r['id_usuario_registrador'])],
           'nombre_documento': r['empaque'].name,
-          'archivo': r['empaque']
+          'archivo': r['empaque'],
+          'clave': 'empaque'
         }
       )
     elif 'INSTRUCCIÓN INTERNA' in r['operacion']:
@@ -260,7 +262,8 @@ def obtener_historial(id_registro_entrada):
           'marca_temporal': str(r['marca_temporal'])[0:19],
           'usuario_erp': dicc_usuarios_erp[str(r['id_usuario_registrador'])],
           'nombre_documento': r['instruccion_interna'].name,
-          'archivo': r['instruccion_interna']
+          'archivo': r['instruccion_interna'],
+          'clave': 'instruccion_interna'
         }
       )
     elif 'PLAN DE CONTROL' in r['operacion']:
@@ -270,7 +273,8 @@ def obtener_historial(id_registro_entrada):
           'marca_temporal': str(r['marca_temporal'])[0:19],
           'usuario_erp': dicc_usuarios_erp[str(r['id_usuario_registrador'])],
           'nombre_documento': r['plan_control'].name,
-          'archivo': r['plan_control']
+          'archivo': r['plan_control'],
+          'clave': 'plan_control'
         }
       )
     elif 'DIAGRAMA DE FLUJO' in r['operacion']:
@@ -280,7 +284,8 @@ def obtener_historial(id_registro_entrada):
           'marca_temporal': str(r['marca_temporal'])[0:19],
           'usuario_erp': dicc_usuarios_erp[str(r['id_usuario_registrador'])],
           'nombre_documento': r['diagrama_flujo'].name,
-          'archivo': r['diagrama_flujo']
+          'archivo': r['diagrama_flujo'],
+          'clave': 'diagrama_flujo'
         }
       )
   return datos

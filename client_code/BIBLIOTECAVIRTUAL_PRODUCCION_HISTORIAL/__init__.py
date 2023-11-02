@@ -4,6 +4,7 @@ import anvil.server
 import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
+from ..BIBLIOTECAVIRTUAL_PRODUCCION_HISTORIAL_VISOR import BIBLIOTECAVIRTUAL_PRODUCCION_HISTORIAL_VISOR
 
 class BIBLIOTECAVIRTUAL_PRODUCCION_HISTORIAL(BIBLIOTECAVIRTUAL_PRODUCCION_HISTORIALTemplate):
   def __init__(self, id_registro_entrada, **properties):
@@ -26,8 +27,19 @@ class BIBLIOTECAVIRTUAL_PRODUCCION_HISTORIAL(BIBLIOTECAVIRTUAL_PRODUCCION_HISTOR
     self.repeating_panel_diagrama_flujo.items = datos['diagrama_flujo']
 
   def ver_documento_viejo(self, datos, **event_args):
+    if datos['clave'] == "amef":
+      repeating_panel = self.repeating_panel_amef
+    elif datos['clave'] == "empaque":
+      repeating_panel = self.repeating_panel_instrucciones_empaque
+    elif datos['clave'] == "instruccion_interna":
+      repeating_panel = self.repeating_panel_instrucciones_internas
+    elif datos['clave'] == "plan_control":
+      repeating_panel = self.repeating_panel_plan_control
+    elif datos['clave'] == "diagrama_flujo":
+      repeating_panel = self.repeating_panel_diagrama_flujo
+    
     alert(
-      content=BIBLIOTECAVIRTUAL_PRODUCCION_HISTORIAL_VISOR(self.tag),
-      title=f"ARCHIVO SUBIDO POR {self.label_usuario_erp.text}\n{self.label_marca_temporal.text}\nNOMBRE DEL ARCHIVO: {self.link_documento.text}",
+      content=BIBLIOTECAVIRTUAL_PRODUCCION_HISTORIAL_VISOR(repeating_panel.items[datos['id_item']]['archivo']),
+      title=f"ARCHIVO SUBIDO POR {datos['nombre_usuario']}\n{datos['marca_temporal']}\nNOMBRE DEL ARCHIVO: {datos['nombre_documento']}",
       large=True
     )

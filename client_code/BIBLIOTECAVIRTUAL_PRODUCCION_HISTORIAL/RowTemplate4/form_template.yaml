@@ -28,5 +28,11 @@ components:
   layout_properties: {column: ZFZLZP}
   data_bindings:
   - {property: text, code: 'self.item[''id_item''] + 1', writeback: false}
+- name: label_clave
+  properties: {visible: false}
+  type: Label
+  layout_properties: {column: ZFZLZP}
+  data_bindings:
+  - {property: text, code: 'self.item[''clave'']', writeback: false}
 data_bindings:
 - {property: tag, code: 'self.item[''archivo'']', writeback: false}

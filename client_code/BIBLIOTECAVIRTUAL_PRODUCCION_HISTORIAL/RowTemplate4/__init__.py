@@ -11,9 +11,13 @@ class RowTemplate4(RowTemplate4Template):
     self.init_components(**properties)
 
   def link_documento_click(self, **event_args):
-    self.parent.parent.parent.parent.raise_event(
+    self.parent.parent.parent.parent.parent.raise_event(
       'x-ver_documento_viejo',
       datos={
-        'id_item': int(self.label_id_item) - 1
+        'id_item': int(self.label_id_item.text) - 1,
+        'marca_temporal': self.label_marca_temporal.text,
+        'nombre_usuario': self.label_usuario_erp.text,
+        'nombre_documento': self.link_documento.text,
+        'clave': self.label_clave.text
       }
     )
