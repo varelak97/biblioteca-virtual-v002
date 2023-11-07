@@ -197,7 +197,7 @@ def subir_archivo_a_biblioteca(datos):
     nuevo_renglon['operacion'] = f"Actualización de {dicc_aux_tipos_documentos[datos['clave']]}."
   try:
     anvil.google.mail.send(
-      to = ["qc@ensel.org","f.cortes@ensel.org"],
+      to = ["qc@ensel.org"],
       subject = f"[ERP] Biblioteca Virtual: Nuevo documento {dicc_aux_tipos_documentos[datos['clave']]} para número de parte {datos['numero_parte']}.",
       html = f"Hola, Jefe de Calidad.<p>Se ha subido un nuevo documento <b>{dicc_aux_tipos_documentos[datos['clave']]}</b> para el número de parte <b>{datos['numero_parte']}</b>.<p>Accede al portal para poder revisarlo.<p><p>Sistema ERP de Ensel Technologies."
     )
