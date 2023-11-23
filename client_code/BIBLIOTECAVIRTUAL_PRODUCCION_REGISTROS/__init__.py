@@ -108,3 +108,6 @@ class BIBLIOTECAVIRTUAL_PRODUCCION_REGISTROS(BIBLIOTECAVIRTUAL_PRODUCCION_REGIST
 
   def drop_down_filtro_diagrama_flujo_change(self, **event_args):
     self.filtros()
+
+  def timer_latido_tick(self, **event_args):
+    pong = anvil.server.call_s('heartbeat', "ping")

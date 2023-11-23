@@ -64,3 +64,6 @@ class BIBLIOTECAVIRTUAL_PRODUCCION_VISORARCHIVOS(BIBLIOTECAVIRTUAL_PRODUCCION_VI
       anvil.server.call('subir_archivo_a_biblioteca', self.datos)
       self.raise_event('x-close-alert', value=True)
       #self.inicializacion_visor_archivo()
+
+  def timer_latido_tick(self, **event_args):
+    pong = anvil.server.call_s('heartbeat', "ping")

@@ -55,3 +55,6 @@ class BIBLIOTECAVIRTUAL_PRODUCCION_HISTORIAL(BIBLIOTECAVIRTUAL_PRODUCCION_HISTOR
       title=f"ARCHIVO SUBIDO POR {datos['nombre_usuario']}\n{datos['marca_temporal']}\nNOMBRE DEL ARCHIVO: {datos['nombre_documento']}",
       large=True
     )
+
+  def timer_latido_tick(self, **event_args):
+    pong = anvil.server.call_s('heartbeat', "ping")

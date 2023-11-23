@@ -4,4 +4,9 @@ components:
   properties: {}
   type: ColumnPanel
   layout_properties: {grid_position: 'RUAEER,EXNBGY', full_width_row: true}
+- name: timer_latido
+  properties: {interval: 30}
+  type: Timer
+  layout_properties: {grid_position: 'DSQPDT,KCWKEH'}
+  event_bindings: {tick: timer_latido_tick}
 is_package: true

@@ -13,6 +13,10 @@ dicc_aux_tipos_documentos = {
     "diagrama_flujo": "DIAGRAMA DE FLUJO"
   }
 
+@anvil.server.callable
+def heartbeat(ping):
+  return "pong"
+
 @anvil.server.background_task
 def hijos(dicc):
   anvil.server.task_state['progreso'] = "COMENZANDO"

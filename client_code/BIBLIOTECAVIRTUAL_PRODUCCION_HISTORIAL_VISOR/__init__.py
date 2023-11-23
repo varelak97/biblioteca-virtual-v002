@@ -16,3 +16,6 @@ class BIBLIOTECAVIRTUAL_PRODUCCION_HISTORIAL_VISOR(BIBLIOTECAVIRTUAL_PRODUCCION_
     url = archivo.get_url(False)
     iframe = jQuery("<object width='100%' height='800px'>").attr("data",f"{url}#toolbar=0")
     iframe.appendTo(get_dom_node(self.content_panel))
+
+  def timer_latido_tick(self, **event_args):
+    pong = anvil.server.call_s('heartbeat', "ping")
