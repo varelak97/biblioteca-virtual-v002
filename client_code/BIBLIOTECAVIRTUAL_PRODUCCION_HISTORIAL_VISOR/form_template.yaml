@@ -1,12 +1,12 @@
-container: {type: ColumnPanel}
 components:
-- name: content_panel
+- layout_properties: {full_width_row: true, grid_position: 'RUAEER,EXNBGY'}
+  name: content_panel
   properties: {}
   type: ColumnPanel
-  layout_properties: {grid_position: 'RUAEER,EXNBGY', full_width_row: true}
-- name: timer_latido
+- event_bindings: {tick: timer_latido_tick}
+  layout_properties: {grid_position: 'DSQPDT,KCWKEH'}
+  name: timer_latido
   properties: {interval: 30}
   type: Timer
-  layout_properties: {grid_position: 'DSQPDT,KCWKEH'}
-  event_bindings: {tick: timer_latido_tick}
+container: {type: ColumnPanel}
 is_package: true

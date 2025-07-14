@@ -1,31 +1,22 @@
-container:
-  type: DataRowPanel
-  event_bindings: {}
 components:
-- type: Label
-  properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
-    visible: true, text: '', font_size: null, font: '', spacing_above: small, icon_align: left,
-    spacing_below: small, italic: false, background: '', bold: false, underline: false,
-    icon: ''}
-  name: label_numero_parte
+- data_bindings:
+  - {code: 'self.item[''numero_parte'']', property: text}
   layout_properties: {column: BQZFHA}
-  data_bindings:
-  - {property: text, code: 'self.item[''numero_parte'']'}
-- type: Label
-  properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
-    visible: true, text: '', font_size: null, font: '', spacing_above: small, icon_align: left,
-    spacing_below: small, italic: false, background: '', bold: false, underline: false,
-    icon: ''}
-  name: label_descripcion
+  name: label_numero_parte
+  properties: {align: center, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: '', tooltip: '', underline: false, visible: true}
+  type: Label
+- data_bindings:
+  - {code: 'self.item[''descripcion'']', property: text}
   layout_properties: {column: EEYQUL}
-  data_bindings:
-  - {property: text, code: 'self.item[''descripcion'']'}
-- type: Button
-  properties: {role: elevated-button, align: center, tooltip: '', border: '', enabled: true,
-    foreground: '', visible: true, text: '', font_size: null, font: '', spacing_above: small,
-    icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-    underline: false, icon: 'fa:bars'}
-  name: button_accion
+  name: label_descripcion
+  properties: {align: center, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: '', tooltip: '', underline: false, visible: true}
+  type: Label
+- event_bindings: {click: button_accion_click}
   layout_properties: {column: DMKUZC}
-  event_bindings: {click: button_accion_click}
+  name: button_accion
+  properties: {align: center, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: 'fa:bars', icon_align: left, italic: false, role: elevated-button, spacing_above: small, spacing_below: small, text: '', tooltip: '', underline: false, visible: true}
+  type: Button
+container:
+  event_bindings: {}
+  type: DataRowPanel
 is_package: true

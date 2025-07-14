@@ -1,277 +1,282 @@
+allow_embedding: false
+db_schema:
+  clientes_registro_infobase:
+    client: none
+    columns:
+    - admin_ui: {width: 200}
+      name: id_renglon
+      type: number
+    - admin_ui: {width: 200}
+      name: id_registro_cliente
+      type: number
+    - admin_ui: {width: 200}
+      name: registro_principal
+      type: bool
+    - admin_ui: {width: 200}
+      name: nombre_cliente
+      type: string
+    - admin_ui: {width: 200}
+      name: enseltech
+      type: bool
+    - admin_ui: {width: 200}
+      name: operacion
+      type: string
+    - admin_ui: {width: 200}
+      name: comentarios_renglon
+      type: string
+    - admin_ui: {width: 200}
+      name: id_usuario_registrador
+      type: number
+    - admin_ui: {width: 200}
+      name: marca_temporal
+      type: datetime
+    server: full
+    title: Clientes_Registro_InfoBase
+  numerosparte_registro_infobase:
+    client: none
+    columns:
+    - admin_ui: {width: 200}
+      name: id_renglon
+      type: number
+    - admin_ui: {width: 200}
+      name: id_registro_numero_parte
+      type: number
+    - admin_ui: {width: 200}
+      name: registro_principal
+      type: bool
+    - admin_ui: {width: 200}
+      name: registro_activo
+      type: bool
+    - admin_ui: {width: 200}
+      name: numero_parte
+      type: string
+    - admin_ui: {width: 200}
+      name: tipo
+      type: string
+    - admin_ui: {width: 200}
+      name: categoria
+      type: string
+    - admin_ui: {order: 9, width: 264}
+      name: descripcion_ensel
+      type: string
+    - admin_ui: {width: 200}
+      name: revision_ensel
+      type: string
+    - admin_ui: {order: 11, width: 600}
+      name: clientes
+      type: simpleObject
+    - admin_ui: {width: 200}
+      name: id_hijos
+      type: simpleObject
+    - admin_ui: {width: 200}
+      name: comentarios_renglon
+      type: string
+    - admin_ui: {width: 200}
+      name: operacion
+      type: string
+    - admin_ui: {width: 200}
+      name: id_usuario_registrador
+      type: number
+    - admin_ui: {width: 200}
+      name: marca_temporal
+      type: datetime
+    server: full
+    title: NumerosParte_Registro_InfoBase
+  produccion_bibliotecavirtual_equipotrabajo:
+    client: none
+    columns:
+    - admin_ui: {width: 200}
+      name: id_renglon
+      type: number
+    - admin_ui: {width: 200}
+      name: registro_principal
+      type: bool
+    - admin_ui: {width: 200}
+      name: amef
+      type: simpleObject
+    - admin_ui: {width: 200}
+      name: empaque
+      type: simpleObject
+    - admin_ui: {width: 200}
+      name: instruccion_interna
+      type: simpleObject
+    - admin_ui: {width: 200}
+      name: plan_control
+      type: simpleObject
+    - admin_ui: {width: 200}
+      name: diagrama_flujo
+      type: simpleObject
+    - admin_ui: {width: 200}
+      name: comentario_renglon
+      type: string
+    - admin_ui: {width: 200}
+      name: operacion
+      type: string
+    - admin_ui: {width: 200}
+      name: id_usuario_registrador
+      type: number
+    - admin_ui: {width: 200}
+      name: marca_temporal
+      type: datetime
+    server: full
+    title: Produccion_BibliotecaVirtual_EquipoTrabajo
+  produccion_bibliotecavirtual_registros:
+    client: none
+    columns:
+    - admin_ui: {order: 0, width: 200}
+      name: id_renglon
+      type: number
+    - admin_ui: {width: 200}
+      name: id_registro_entrada
+      type: number
+    - admin_ui: {width: 200}
+      name: registro_principal
+      type: bool
+    - admin_ui: {width: 200}
+      name: id_numero_parte
+      type: number
+    - admin_ui: {width: 200}
+      name: amef
+      type: media
+    - admin_ui: {width: 200}
+      name: empaque
+      type: media
+    - admin_ui: {width: 200}
+      name: instruccion_interna
+      type: media
+    - admin_ui: {width: 200}
+      name: plan_control
+      type: media
+    - admin_ui: {width: 200}
+      name: diagrama_flujo
+      type: media
+    - admin_ui: {width: 200}
+      name: comentario_renglon
+      type: string
+    - admin_ui: {width: 200}
+      name: operacion
+      type: string
+    - admin_ui: {width: 200}
+      name: id_usuario_registrador
+      type: number
+    - admin_ui: {width: 200}
+      name: marca_temporal
+      type: datetime
+    server: full
+    title: Produccion_BibliotecaVirtual_Registros
+  rh_empleados_infobase:
+    client: none
+    columns:
+    - admin_ui: {width: 91}
+      name: id_renglon
+      type: number
+    - admin_ui: {width: 167}
+      name: id_registro_empleado
+      type: number
+    - admin_ui: {width: 136}
+      name: registro_principal
+      type: bool
+    - admin_ui: {width: 146}
+      name: numero_empleado
+      type: number
+    - admin_ui: {width: 118}
+      name: nombre
+      type: string
+    - admin_ui: {width: 124}
+      name: primer_apellido
+      type: string
+    - admin_ui: {width: 147}
+      name: segundo_apellido
+      type: string
+    - admin_ui: {width: 200}
+      name: nombre_completo
+      type: string
+    - admin_ui: {width: 135}
+      name: empleado_activo
+      type: bool
+    - admin_ui: {width: 200}
+      name: email_laboral
+      type: string
+    - admin_ui: {width: 116}
+      name: operacion
+      type: string
+    - admin_ui: {width: 99}
+      name: usuario_erp
+      type: bool
+    - admin_ui: {width: 200}
+      name: comentarios_renglon
+      type: string
+    - admin_ui: {width: 171}
+      name: id_usuario_registrador
+      type: number
+    - admin_ui: {width: 200}
+      name: marca_temporal
+      type: datetime
+    server: full
+    title: RH_Empleados_InfoBase
+  sistemas_usuarios_erp_registro:
+    client: none
+    columns:
+    - admin_ui: {width: 200}
+      name: id_renglon
+      type: number
+    - admin_ui: {width: 200}
+      name: id_registro_usuario
+      type: number
+    - admin_ui: {width: 200}
+      name: registro_principal
+      type: bool
+    - admin_ui: {width: 200}
+      name: id_registro_empleado
+      type: number
+    - admin_ui: {width: 200}
+      name: password
+      type: string
+    - admin_ui: {width: 200}
+      name: password_encriptado
+      type: string
+    - admin_ui: {width: 200}
+      name: usuario_activo
+      type: bool
+    - admin_ui: {width: 200}
+      name: super_usuario_erp
+      type: bool
+    - admin_ui: {width: 200}
+      name: modulos_y_secciones
+      type: simpleObject
+    - admin_ui: {width: 200}
+      name: comentarios_renglon
+      type: string
+    - admin_ui: {width: 200}
+      name: operacion
+      type: string
+    - admin_ui: {width: 200}
+      name: id_usuario_registrador
+      type: number
+    - admin_ui: {width: 200}
+      name: marca_temporal
+      type: datetime
+    server: full
+    title: Sistemas_Usuarios_ERP_Registro
 dependencies:
 - dep_id: dep_myoxg81wk10on
-  version: {dev: false}
   resolution_hints: {app_id: C6ZZPAPN4YYF5NVJ, name: Anvil Extras, package_name: anvil_extras}
-services:
-- source: /runtime/services/tables.yml
-  client_config: {}
-  server_config: {}
-- source: /runtime/services/google.yml
-  client_config: {}
-  server_config: {enc_delegation_refresh_token: I8mUdBf76AixKgHy5uhdd9wMF7dU0mizYZWHeUUzHhcgSN0j1x3oknoay4wPAPvJIzlLjsDrH7tzGdEhLxfglU790iNSFwMdZzL/MWM9uyUx9Dca0gZQkpvsNP2So4g1/WS5dYKGRos1UWZjSUBW6UixbLVUNlkK2Is/DXcyLtkkXbCq6F5GgoG3UYPkzGM57akOs3N6XEpVB8PuVdeWZo5wPQVE68H09MJlpOlo8NRf66gYeH+O+Vc+Ru7r/YUrK4jdw9A+PNnFcaGA8er5hBm3CCnyE7rBZZ3ZNK1LP1x/NScWwAJIVKPud7/8}
-startup: {type: form, module: INICIO}
-package_name: BIBLIOTECA_VIRTUAL_V002
-allow_embedding: false
+  version: {dev: false}
 name: BIBLIOTECA VIRTUAL V002
-runtime_options: {version: 2, client_version: '3', server_version: python3-full, server_spec: null}
-startup_form: null
-db_schema:
-  produccion_bibliotecavirtual_registros:
-    title: Produccion_BibliotecaVirtual_Registros
-    client: none
-    server: full
-    columns:
-    - name: id_renglon
-      admin_ui: {order: 0, width: 200}
-      type: number
-    - name: id_registro_entrada
-      admin_ui: {width: 200}
-      type: number
-    - name: registro_principal
-      admin_ui: {width: 200}
-      type: bool
-    - name: id_numero_parte
-      admin_ui: {width: 200}
-      type: number
-    - name: amef
-      admin_ui: {width: 200}
-      type: media
-    - name: empaque
-      admin_ui: {width: 200}
-      type: media
-    - name: instruccion_interna
-      admin_ui: {width: 200}
-      type: media
-    - name: plan_control
-      admin_ui: {width: 200}
-      type: media
-    - name: diagrama_flujo
-      admin_ui: {width: 200}
-      type: media
-    - name: comentario_renglon
-      admin_ui: {width: 200}
-      type: string
-    - name: operacion
-      admin_ui: {width: 200}
-      type: string
-    - name: id_usuario_registrador
-      admin_ui: {width: 200}
-      type: number
-    - name: marca_temporal
-      admin_ui: {width: 200}
-      type: datetime
-  produccion_bibliotecavirtual_equipotrabajo:
-    title: Produccion_BibliotecaVirtual_EquipoTrabajo
-    client: none
-    server: full
-    columns:
-    - name: id_renglon
-      admin_ui: {width: 200}
-      type: number
-    - name: registro_principal
-      admin_ui: {width: 200}
-      type: bool
-    - name: amef
-      admin_ui: {width: 200}
-      type: simpleObject
-    - name: empaque
-      admin_ui: {width: 200}
-      type: simpleObject
-    - name: instruccion_interna
-      admin_ui: {width: 200}
-      type: simpleObject
-    - name: plan_control
-      admin_ui: {width: 200}
-      type: simpleObject
-    - name: diagrama_flujo
-      admin_ui: {width: 200}
-      type: simpleObject
-    - name: comentario_renglon
-      admin_ui: {width: 200}
-      type: string
-    - name: operacion
-      admin_ui: {width: 200}
-      type: string
-    - name: id_usuario_registrador
-      admin_ui: {width: 200}
-      type: number
-    - name: marca_temporal
-      admin_ui: {width: 200}
-      type: datetime
-  numerosparte_registro_infobase:
-    title: NumerosParte_Registro_InfoBase
-    client: none
-    server: full
-    columns:
-    - name: id_renglon
-      admin_ui: {width: 200}
-      type: number
-    - name: id_registro_numero_parte
-      admin_ui: {width: 200}
-      type: number
-    - name: registro_principal
-      admin_ui: {width: 200}
-      type: bool
-    - name: registro_activo
-      admin_ui: {width: 200}
-      type: bool
-    - name: numero_parte
-      admin_ui: {width: 200}
-      type: string
-    - name: tipo
-      admin_ui: {width: 200}
-      type: string
-    - name: categoria
-      admin_ui: {width: 200}
-      type: string
-    - name: descripcion_ensel
-      admin_ui: {order: 9, width: 264}
-      type: string
-    - name: revision_ensel
-      admin_ui: {width: 200}
-      type: string
-    - name: clientes
-      admin_ui: {order: 11, width: 600}
-      type: simpleObject
-    - name: id_hijos
-      admin_ui: {width: 200}
-      type: simpleObject
-    - name: comentarios_renglon
-      admin_ui: {width: 200}
-      type: string
-    - name: operacion
-      admin_ui: {width: 200}
-      type: string
-    - name: id_usuario_registrador
-      admin_ui: {width: 200}
-      type: number
-    - name: marca_temporal
-      admin_ui: {width: 200}
-      type: datetime
-  sistemas_usuarios_erp_registro:
-    title: Sistemas_Usuarios_ERP_Registro
-    client: none
-    server: full
-    columns:
-    - name: id_renglon
-      admin_ui: {width: 200}
-      type: number
-    - name: id_registro_usuario
-      admin_ui: {width: 200}
-      type: number
-    - name: registro_principal
-      admin_ui: {width: 200}
-      type: bool
-    - name: id_registro_empleado
-      admin_ui: {width: 200}
-      type: number
-    - name: password
-      admin_ui: {width: 200}
-      type: string
-    - name: password_encriptado
-      admin_ui: {width: 200}
-      type: string
-    - name: usuario_activo
-      admin_ui: {width: 200}
-      type: bool
-    - name: super_usuario_erp
-      admin_ui: {width: 200}
-      type: bool
-    - name: modulos_y_secciones
-      admin_ui: {width: 200}
-      type: simpleObject
-    - name: comentarios_renglon
-      admin_ui: {width: 200}
-      type: string
-    - name: operacion
-      admin_ui: {width: 200}
-      type: string
-    - name: id_usuario_registrador
-      admin_ui: {width: 200}
-      type: number
-    - name: marca_temporal
-      admin_ui: {width: 200}
-      type: datetime
-  rh_empleados_infobase:
-    title: RH_Empleados_InfoBase
-    client: none
-    server: full
-    columns:
-    - name: id_renglon
-      admin_ui: {width: 91}
-      type: number
-    - name: id_registro_empleado
-      admin_ui: {width: 167}
-      type: number
-    - name: registro_principal
-      admin_ui: {width: 136}
-      type: bool
-    - name: numero_empleado
-      admin_ui: {width: 146}
-      type: number
-    - name: nombre
-      admin_ui: {width: 118}
-      type: string
-    - name: primer_apellido
-      admin_ui: {width: 124}
-      type: string
-    - name: segundo_apellido
-      admin_ui: {width: 147}
-      type: string
-    - name: nombre_completo
-      admin_ui: {width: 200}
-      type: string
-    - name: empleado_activo
-      admin_ui: {width: 135}
-      type: bool
-    - name: email_laboral
-      admin_ui: {width: 200}
-      type: string
-    - name: operacion
-      admin_ui: {width: 116}
-      type: string
-    - name: usuario_erp
-      admin_ui: {width: 99}
-      type: bool
-    - name: comentarios_renglon
-      admin_ui: {width: 200}
-      type: string
-    - name: id_usuario_registrador
-      admin_ui: {width: 171}
-      type: number
-    - name: marca_temporal
-      admin_ui: {width: 200}
-      type: datetime
-  clientes_registro_infobase:
-    title: Clientes_Registro_InfoBase
-    client: none
-    server: full
-    columns:
-    - name: id_renglon
-      admin_ui: {width: 200}
-      type: number
-    - name: id_registro_cliente
-      admin_ui: {width: 200}
-      type: number
-    - name: registro_principal
-      admin_ui: {width: 200}
-      type: bool
-    - name: nombre_cliente
-      admin_ui: {width: 200}
-      type: string
-    - name: enseltech
-      admin_ui: {width: 200}
-      type: bool
-    - name: operacion
-      admin_ui: {width: 200}
-      type: string
-    - name: comentarios_renglon
-      admin_ui: {width: 200}
-      type: string
-    - name: id_usuario_registrador
-      admin_ui: {width: 200}
-      type: number
-    - name: marca_temporal
-      admin_ui: {width: 200}
-      type: datetime
+package_name: BIBLIOTECA_VIRTUAL_V002
 renamed: true
+runtime_options:
+  client_version: '3'
+  server_spec: null
+  server_spec_disabled: {base: python310-standard, requirements: ''}
+  server_version: python3-full
+  version: 2
+services:
+- client_config: {}
+  server_config: {}
+  source: /runtime/services/tables.yml
+- client_config: {}
+  server_config: {enc_delegation_refresh_token: I8mUdBf76AixKgHy5uhdd9wMF7dU0mizYZWHeUUzHhcgSN0j1x3oknoay4wPAPvJIzlLjsDrH7tzGdEhLxfglU790iNSFwMdZzL/MWM9uyUx9Dca0gZQkpvsNP2So4g1/WS5dYKGRos1UWZjSUBW6UixbLVUNlkK2Is/DXcyLtkkXbCq6F5GgoG3UYPkzGM57akOs3N6XEpVB8PuVdeWZo5wPQVE68H09MJlpOlo8NRf66gYeH+O+Vc+Ru7r/YUrK4jdw9A+PNnFcaGA8er5hBm3CCnyE7rBZZ3ZNK1LP1x/NScWwAJIVKPud7/8}
+  source: /runtime/services/google.yml
+startup: {module: INICIO, type: form}
+startup_form: null

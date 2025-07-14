@@ -1,38 +1,38 @@
-is_package: true
-container:
-  type: DataRowPanel
-  properties: {underline: false}
 components:
-- name: label_marca_temporal
-  properties: {align: center}
-  type: Label
+- data_bindings:
+  - {code: 'self.item[''marca_temporal'']', property: text, writeback: false}
   layout_properties: {column: JKSDUP}
-  data_bindings:
-  - {property: text, code: 'self.item[''marca_temporal'']', writeback: false}
-- name: label_usuario_erp
+  name: label_marca_temporal
   properties: {align: center}
   type: Label
+- data_bindings:
+  - {code: 'self.item[''usuario_erp'']', property: text, writeback: false}
   layout_properties: {column: VJQQOR}
-  data_bindings:
-  - {property: text, code: 'self.item[''usuario_erp'']', writeback: false}
-- name: link_documento
+  name: label_usuario_erp
+  properties: {align: center}
+  type: Label
+- data_bindings:
+  - {code: 'self.item[''nombre_documento'']', property: text, writeback: false}
+  event_bindings: {click: link_documento_click}
+  layout_properties: {column: OJLQEN}
+  name: link_documento
   properties: {align: center}
   type: Link
-  layout_properties: {column: OJLQEN}
-  data_bindings:
-  - {property: text, code: 'self.item[''nombre_documento'']', writeback: false}
-  event_bindings: {click: link_documento_click}
-- name: label_id_item
-  properties: {visible: true, align: center}
-  type: Label
+- data_bindings:
+  - {code: 'self.item[''id_item''] + 1', property: text, writeback: false}
   layout_properties: {column: ZFZLZP}
-  data_bindings:
-  - {property: text, code: 'self.item[''id_item''] + 1', writeback: false}
-- name: label_clave
+  name: label_id_item
+  properties: {align: center, visible: true}
+  type: Label
+- data_bindings:
+  - {code: 'self.item[''clave'']', property: text, writeback: false}
+  layout_properties: {column: ZFZLZP}
+  name: label_clave
   properties: {visible: false}
   type: Label
-  layout_properties: {column: ZFZLZP}
-  data_bindings:
-  - {property: text, code: 'self.item[''clave'']', writeback: false}
+container:
+  properties: {underline: false}
+  type: DataRowPanel
 data_bindings:
-- {property: tag, code: 'self.item[''archivo'']', writeback: false}
+- {code: 'self.item[''archivo'']', property: tag, writeback: false}
+is_package: true

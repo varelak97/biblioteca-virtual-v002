@@ -1,133 +1,92 @@
-container:
-  type: DataRowPanel
-  event_bindings: {show: form_show}
 components:
-- type: Label
-  properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
-    visible: true, text: '', font_size: null, font: '', spacing_above: small, icon_align: left,
-    spacing_below: small, italic: false, background: '', bold: false, underline: false,
-    icon: ''}
-  name: label_numero_parte
+- data_bindings:
+  - {code: 'self.item[''numero_parte'']', property: text}
   layout_properties: {column: AZLEHW}
-  data_bindings:
-  - {property: text, code: 'self.item[''numero_parte'']'}
-- type: Label
-  properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
-    visible: true, text: '', font_size: null, font: '', spacing_above: small, icon_align: left,
-    spacing_below: small, italic: false, background: '', bold: false, underline: false,
-    icon: ''}
-  name: label_descripcion_ensel
+  name: label_numero_parte
+  properties: {align: center, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: '', tooltip: '', underline: false, visible: true}
+  type: Label
+- data_bindings:
+  - {code: 'self.item[''descripcion'']', property: text}
   layout_properties: {column: BSAFNP}
-  data_bindings:
-  - {property: text, code: 'self.item[''descripcion'']'}
-- type: Link
-  properties: {role: null, url: '', align: center, tooltip: '', border: '', foreground: '',
-    visible: true, text: '', font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
-    spacing_above: small, icon_align: left, col_widths: '{}', spacing_below: small,
-    italic: false, background: 'theme:Surface Variant', bold: false, underline: false,
-    icon: ''}
-  name: link_amef
-  layout_properties: {column: BYKIZK}
-  components:
-  - type: CheckBox
-    properties: {role: null, align: center, tooltip: '', border: '', enabled: false,
-      foreground: '', allow_indeterminate: false, visible: true, text: '', font_size: null,
-      font: '', spacing_above: small, spacing_below: small, italic: false, background: '',
-      bold: false, checked: false, underline: false}
-    name: check_box_amef
+  name: label_descripcion_ensel
+  properties: {align: center, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: '', tooltip: '', underline: false, visible: true}
+  type: Label
+- components:
+  - data_bindings:
+    - {code: 'self.item[''amef'']', property: checked, writeback: true}
+    event_bindings: {}
     layout_properties: {grid_position: 'YGRBNY,EMWYTR'}
-    data_bindings:
-    - {property: checked, code: 'self.item[''amef'']', writeback: true}
-    event_bindings: {}
+    name: check_box_amef
+    properties: {align: center, allow_indeterminate: false, background: '', bold: false, border: '', checked: false, enabled: false, font: '', font_size: null, foreground: '', italic: false, role: null, spacing_above: small, spacing_below: small, text: '', tooltip: '', underline: false, visible: true}
+    type: CheckBox
   event_bindings: {click: link_amef_click}
-- type: Link
-  properties: {role: null, url: '', align: center, tooltip: '', border: '', foreground: '',
-    visible: true, text: '', font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
-    spacing_above: small, icon_align: left, col_widths: '{}', spacing_below: small,
-    italic: false, background: 'theme:Surface Variant', bold: false, underline: false,
-    icon: ''}
-  name: link_empaque
-  layout_properties: {column: XNFKAC}
-  components:
-  - type: CheckBox
-    properties: {role: null, align: center, tooltip: '', border: '', enabled: false,
-      foreground: '', allow_indeterminate: false, visible: true, text: '', font_size: null,
-      font: '', spacing_above: small, spacing_below: small, italic: false, background: '',
-      bold: false, checked: false, underline: false}
-    name: check_box_empaque
+  layout_properties: {column: BYKIZK}
+  name: link_amef
+  properties: {align: center, background: 'theme:Surface Variant', bold: false, border: '', col_spacing: medium, col_widths: '{}', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: '', tooltip: '', underline: false, url: '', visible: true, wrap_on: mobile}
+  type: Link
+- components:
+  - data_bindings:
+    - {code: 'self.item[''empaque'']', property: checked, writeback: true}
     layout_properties: {grid_position: 'YGBJVT,SEMYZN'}
-    data_bindings:
-    - {property: checked, code: 'self.item[''empaque'']', writeback: true}
+    name: check_box_empaque
+    properties: {align: center, allow_indeterminate: false, background: '', bold: false, border: '', checked: false, enabled: false, font: '', font_size: null, foreground: '', italic: false, role: null, spacing_above: small, spacing_below: small, text: '', tooltip: '', underline: false, visible: true}
+    type: CheckBox
   event_bindings: {click: link_empaque_click}
-- type: Link
-  properties: {role: null, url: '', align: center, tooltip: '', border: '', foreground: '',
-    visible: true, text: '', font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
-    spacing_above: small, icon_align: left, col_widths: '{}', spacing_below: small,
-    italic: false, background: 'theme:Surface Variant', bold: false, underline: false,
-    icon: ''}
-  name: link_instruccion_interna
-  layout_properties: {column: JGIJGE}
-  components:
-  - type: CheckBox
-    properties: {role: null, align: center, tooltip: '', border: '', enabled: false,
-      foreground: '', allow_indeterminate: false, visible: true, text: '', font_size: null,
-      font: '', spacing_above: small, spacing_below: small, italic: false, background: '',
-      bold: false, checked: false, underline: false}
-    name: check_box_instruccion_interna
-    layout_properties: {grid_position: 'VEKZTR,MKJTSA'}
-    data_bindings:
-    - {property: checked, code: 'self.item[''instruccion_interna'']', writeback: true}
+  layout_properties: {column: XNFKAC}
+  name: link_empaque
+  properties: {align: center, background: 'theme:Surface Variant', bold: false, border: '', col_spacing: medium, col_widths: '{}', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: '', tooltip: '', underline: false, url: '', visible: true, wrap_on: mobile}
+  type: Link
+- components:
+  - data_bindings:
+    - {code: 'self.item[''instruccion_interna'']', property: checked, writeback: true}
     event_bindings: {}
+    layout_properties: {grid_position: 'VEKZTR,MKJTSA'}
+    name: check_box_instruccion_interna
+    properties: {align: center, allow_indeterminate: false, background: '', bold: false, border: '', checked: false, enabled: false, font: '', font_size: null, foreground: '', italic: false, role: null, spacing_above: small, spacing_below: small, text: '', tooltip: '', underline: false, visible: true}
+    type: CheckBox
   event_bindings: {click: link_instruccion_interna_click}
-- type: Link
-  properties: {role: null, url: '', align: center, tooltip: '', border: '', foreground: '',
-    visible: true, text: '', font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
-    spacing_above: small, icon_align: left, col_widths: '{}', spacing_below: small,
-    italic: false, background: 'theme:Surface Variant', bold: false, underline: false,
-    icon: ''}
-  name: link_plan_control
-  layout_properties: {column: CJLKZM}
-  components:
-  - type: CheckBox
-    properties: {role: null, align: center, tooltip: '', border: '', enabled: false,
-      foreground: '', allow_indeterminate: false, visible: true, text: '', font_size: null,
-      font: '', spacing_above: small, spacing_below: small, italic: false, background: '',
-      bold: false, checked: false, underline: false}
-    name: check_box_plan_control
+  layout_properties: {column: JGIJGE}
+  name: link_instruccion_interna
+  properties: {align: center, background: 'theme:Surface Variant', bold: false, border: '', col_spacing: medium, col_widths: '{}', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: '', tooltip: '', underline: false, url: '', visible: true, wrap_on: mobile}
+  type: Link
+- components:
+  - data_bindings:
+    - {code: 'self.item[''plan_control'']', property: checked, writeback: true}
     layout_properties: {grid_position: 'OWMRTS,QTHUUF'}
-    data_bindings:
-    - {property: checked, code: 'self.item[''plan_control'']', writeback: true}
+    name: check_box_plan_control
+    properties: {align: center, allow_indeterminate: false, background: '', bold: false, border: '', checked: false, enabled: false, font: '', font_size: null, foreground: '', italic: false, role: null, spacing_above: small, spacing_below: small, text: '', tooltip: '', underline: false, visible: true}
+    type: CheckBox
   event_bindings: {click: link_plan_control_click}
-- type: Link
-  properties: {role: null, url: '', align: center, tooltip: '', border: '', foreground: '',
-    visible: true, text: '', font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
-    spacing_above: small, icon_align: left, col_widths: '{}', spacing_below: small,
-    italic: false, background: 'theme:Surface Variant', bold: false, underline: false,
-    icon: ''}
-  name: link_diagrama_flujo
-  layout_properties: {column: DRDGCI}
-  components:
-  - type: CheckBox
-    properties: {role: null, align: center, tooltip: '', border: '', enabled: false,
-      foreground: '', allow_indeterminate: false, visible: true, text: '', font_size: null,
-      font: '', spacing_above: small, spacing_below: small, italic: false, background: '',
-      bold: false, checked: false, underline: false}
-    name: check_box_diagrama_flujo
+  layout_properties: {column: CJLKZM}
+  name: link_plan_control
+  properties: {align: center, background: 'theme:Surface Variant', bold: false, border: '', col_spacing: medium, col_widths: '{}', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: '', tooltip: '', underline: false, url: '', visible: true, wrap_on: mobile}
+  type: Link
+- components:
+  - data_bindings:
+    - {code: 'self.item[''diagrama_flujo'']', property: checked, writeback: true}
     layout_properties: {grid_position: 'JGFZGC,XDEHIX'}
-    data_bindings:
-    - {property: checked, code: 'self.item[''diagrama_flujo'']', writeback: true}
+    name: check_box_diagrama_flujo
+    properties: {align: center, allow_indeterminate: false, background: '', bold: false, border: '', checked: false, enabled: false, font: '', font_size: null, foreground: '', italic: false, role: null, spacing_above: small, spacing_below: small, text: '', tooltip: '', underline: false, visible: true}
+    type: CheckBox
   event_bindings: {click: link_diagrama_flujo_click}
-- name: button_historial
-  properties: {text: '', icon: 'fa:history', role: elevated-button, visible: false}
-  type: Button
-  layout_properties: {column: KEPVLM}
+  layout_properties: {column: DRDGCI}
+  name: link_diagrama_flujo
+  properties: {align: center, background: 'theme:Surface Variant', bold: false, border: '', col_spacing: medium, col_widths: '{}', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: '', tooltip: '', underline: false, url: '', visible: true, wrap_on: mobile}
+  type: Link
+- data_bindings: []
   event_bindings: {click: button_historial_click}
-  data_bindings: []
-- name: label_id_registro_entrada
+  layout_properties: {column: KEPVLM}
+  name: button_historial
+  properties: {icon: 'fa:history', role: elevated-button, text: '', visible: false}
+  type: Button
+- data_bindings:
+  - {code: 'self.item[''id_registro_entrada'']', property: text, writeback: false}
+  layout_properties: {column: KEPVLM}
+  name: label_id_registro_entrada
   properties: {visible: false}
   type: Label
-  layout_properties: {column: KEPVLM}
-  data_bindings:
-  - {property: text, code: 'self.item[''id_registro_entrada'']', writeback: false}
-is_package: true
+container:
+  event_bindings: {show: form_show}
+  type: DataRowPanel
 data_bindings: []
+is_package: true

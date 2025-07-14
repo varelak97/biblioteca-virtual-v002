@@ -1,163 +1,157 @@
-container: {type: ColumnPanel}
 components:
-- name: label_alta
-  properties: {align: center, text: 'FECHA DE ALTA EN BIBLIOTECA VIRTUAL:', bold: true,
-    role: body}
-  type: Label
+- data_bindings: []
   layout_properties: {grid_position: 'MHMURU,YLEECS'}
-  data_bindings: []
-- name: label_fecha_alta
-  properties: {align: center, role: body, text: 'yyyy-mm-dd hh:mm:ss', italic: true}
+  name: label_alta
+  properties: {align: center, bold: true, role: body, text: 'FECHA DE ALTA EN BIBLIOTECA VIRTUAL:'}
   type: Label
-  layout_properties: {grid_position: 'YWCCNV,XJCHMC'}
-- name: flow_panel_amef
-  properties: {align: center, visible: false}
-  type: FlowPanel
-  layout_properties: {grid_position: 'BZBTNO,QYKQEI'}
-  components:
-  - name: column_panel_amef
-    properties: {role: elevated-card}
-    type: ColumnPanel
-    layout_properties: {width: 830}
-    components:
-    - name: label_historial_amef
-      properties: {text: HISTORIAL AMEF, align: center, bold: true}
+- layout_properties: {grid_position: 'YWCCNV,XJCHMC'}
+  name: label_fecha_alta
+  properties: {align: center, italic: true, role: body, text: 'yyyy-mm-dd hh:mm:ss'}
+  type: Label
+- components:
+  - components:
+    - layout_properties: {grid_position: 'PGYXRB,ICBMUH'}
+      name: label_historial_amef
+      properties: {align: center, bold: true, text: HISTORIAL AMEF}
       type: Label
-      layout_properties: {grid_position: 'PGYXRB,ICBMUH'}
-    - name: data_grid_amef
-      properties:
-        columns:
-        - {id: ZFZLZP, data_key: id_item, title: '', width: '50'}
-        - {id: JKSDUP, title: MARCA TEMPORAL, data_key: marca_temporal, width: '120'}
-        - {id: VJQQOR, title: USUARIO REGISTRADOR, data_key: usuario_registrador,
-          width: '300'}
-        - {id: OJLQEN, title: DOCUMENTO, data_key: documento, width: ''}
-        role: tonal-data-grid
-      type: DataGrid
-      components:
+    - components:
       - name: repeating_panel_amef
         properties: {item_template: BIBLIOTECAVIRTUAL_PRODUCCION_HISTORIAL.RowTemplate4}
         type: RepeatingPanel
       layout_properties: {grid_position: 'EIUTPQ,CTQWPN'}
-- name: flow_panel_instrucciones_empaque
-  properties: {align: center, visible: false}
-  type: FlowPanel
-  layout_properties: {grid_position: 'QZXBTG,AULHPA'}
-  components:
-  - name: column_panel_instrucciones_empaque
-    properties: {role: elevated-card}
-    type: ColumnPanel
-    layout_properties: {width: 830}
-    components:
-    - name: label_historial_instrucciones_empaque
-      properties: {text: HISTORIAL INSTRUCCIONES DE EMPAQUE, align: center, bold: true}
-      type: Label
-      layout_properties: {grid_position: 'ALOMPL,LQEJHM'}
-    - name: data_grid_instrucciones_empaque
+      name: data_grid_amef
       properties:
         columns:
-        - {id: ZFZLZP, data_key: id_item, title: '', width: '50'}
-        - {id: JKSDUP, title: MARCA TEMPORAL, data_key: marca_temporal, width: '120'}
-        - {id: VJQQOR, title: USUARIO REGISTRADOR, data_key: usuario_registrador,
-          width: '300'}
-        - {id: OJLQEN, title: DOCUMENTO, data_key: documento, width: ''}
+        - {data_key: id_item, id: ZFZLZP, title: '', width: '50'}
+        - {data_key: marca_temporal, id: JKSDUP, title: MARCA TEMPORAL, width: '120'}
+        - {data_key: usuario_registrador, id: VJQQOR, title: USUARIO REGISTRADOR, width: '300'}
+        - {data_key: documento, id: OJLQEN, title: DOCUMENTO, width: ''}
         role: tonal-data-grid
       type: DataGrid
-      layout_properties: {grid_position: 'EAKMGD,RAAAYI'}
-      components:
+    layout_properties: {width: 830}
+    name: column_panel_amef
+    properties: {role: elevated-card}
+    type: ColumnPanel
+  layout_properties: {grid_position: 'BZBTNO,QYKQEI'}
+  name: flow_panel_amef
+  properties: {align: center, visible: false}
+  type: FlowPanel
+- components:
+  - components:
+    - layout_properties: {grid_position: 'ALOMPL,LQEJHM'}
+      name: label_historial_instrucciones_empaque
+      properties: {align: center, bold: true, text: HISTORIAL INSTRUCCIONES DE EMPAQUE}
+      type: Label
+    - components:
       - name: repeating_panel_instrucciones_empaque
         properties: {item_template: BIBLIOTECAVIRTUAL_PRODUCCION_HISTORIAL.RowTemplate4}
         type: RepeatingPanel
-- name: flow_panel_instrucciones_internas
-  properties: {align: center, visible: false}
-  type: FlowPanel
-  layout_properties: {grid_position: 'PSTEOO,ADGESD'}
-  components:
-  - name: column_panel_instrucciones_internas
-    properties: {role: elevated-card}
-    type: ColumnPanel
-    layout_properties: {width: 830}
-    components:
-    - name: label_historial_instrucciones_internas
-      properties: {text: HISTORIAL INSTRUCCIÓN INTERNA, align: center, bold: true}
-      type: Label
-      layout_properties: {grid_position: 'MZWJQR,KYWXUP'}
-    - name: data_grid_instrucciones_internas
+      layout_properties: {grid_position: 'EAKMGD,RAAAYI'}
+      name: data_grid_instrucciones_empaque
       properties:
         columns:
-        - {id: ZFZLZP, data_key: id_item, title: '', width: '50'}
-        - {id: JKSDUP, title: MARCA TEMPORAL, data_key: marca_temporal, width: '120'}
-        - {id: VJQQOR, title: USUARIO REGISTRADOR, data_key: usuario_registrador,
-          width: '300'}
-        - {id: OJLQEN, title: DOCUMENTO, data_key: documento, width: ''}
+        - {data_key: id_item, id: ZFZLZP, title: '', width: '50'}
+        - {data_key: marca_temporal, id: JKSDUP, title: MARCA TEMPORAL, width: '120'}
+        - {data_key: usuario_registrador, id: VJQQOR, title: USUARIO REGISTRADOR, width: '300'}
+        - {data_key: documento, id: OJLQEN, title: DOCUMENTO, width: ''}
         role: tonal-data-grid
       type: DataGrid
-      layout_properties: {grid_position: 'LKOCRG,XKEOYQ'}
-      components:
+    layout_properties: {width: 830}
+    name: column_panel_instrucciones_empaque
+    properties: {role: elevated-card}
+    type: ColumnPanel
+  layout_properties: {grid_position: 'QZXBTG,AULHPA'}
+  name: flow_panel_instrucciones_empaque
+  properties: {align: center, visible: false}
+  type: FlowPanel
+- components:
+  - components:
+    - layout_properties: {grid_position: 'MZWJQR,KYWXUP'}
+      name: label_historial_instrucciones_internas
+      properties: {align: center, bold: true, text: HISTORIAL INSTRUCCIÓN INTERNA}
+      type: Label
+    - components:
       - name: repeating_panel_instrucciones_internas
         properties: {item_template: BIBLIOTECAVIRTUAL_PRODUCCION_HISTORIAL.RowTemplate4}
         type: RepeatingPanel
-- name: flow_panel_plan_control
-  properties: {align: center, visible: false}
-  type: FlowPanel
-  layout_properties: {grid_position: 'TAVSVT,SVNAGE'}
-  components:
-  - name: column_panel_plan_control
-    properties: {role: elevated-card}
-    type: ColumnPanel
-    layout_properties: {width: 830}
-    components:
-    - name: label_historial_plan_control
-      properties: {text: HISTORIAL PLAN DE CONTROL, align: center, bold: true}
-      type: Label
-      layout_properties: {grid_position: 'ZFTXBN,CPCLGV'}
-    - name: data_grid_plan_control
+      layout_properties: {grid_position: 'LKOCRG,XKEOYQ'}
+      name: data_grid_instrucciones_internas
       properties:
         columns:
-        - {id: ZFZLZP, data_key: id_item, title: '', width: '50'}
-        - {id: JKSDUP, title: MARCA TEMPORAL, data_key: marca_temporal, width: '120'}
-        - {id: VJQQOR, title: USUARIO REGISTRADOR, data_key: usuario_registrador,
-          width: '300'}
-        - {id: OJLQEN, title: DOCUMENTO, data_key: documento, width: ''}
+        - {data_key: id_item, id: ZFZLZP, title: '', width: '50'}
+        - {data_key: marca_temporal, id: JKSDUP, title: MARCA TEMPORAL, width: '120'}
+        - {data_key: usuario_registrador, id: VJQQOR, title: USUARIO REGISTRADOR, width: '300'}
+        - {data_key: documento, id: OJLQEN, title: DOCUMENTO, width: ''}
         role: tonal-data-grid
       type: DataGrid
-      layout_properties: {grid_position: 'SKKNRM,LWHQOF'}
-      components:
+    layout_properties: {width: 830}
+    name: column_panel_instrucciones_internas
+    properties: {role: elevated-card}
+    type: ColumnPanel
+  layout_properties: {grid_position: 'PSTEOO,ADGESD'}
+  name: flow_panel_instrucciones_internas
+  properties: {align: center, visible: false}
+  type: FlowPanel
+- components:
+  - components:
+    - layout_properties: {grid_position: 'ZFTXBN,CPCLGV'}
+      name: label_historial_plan_control
+      properties: {align: center, bold: true, text: HISTORIAL PLAN DE CONTROL}
+      type: Label
+    - components:
       - name: repeating_panel_plan_control
         properties: {item_template: BIBLIOTECAVIRTUAL_PRODUCCION_HISTORIAL.RowTemplate4}
         type: RepeatingPanel
-- name: flow_panel_diagrama_flujo
-  properties: {align: center, visible: false}
-  type: FlowPanel
-  layout_properties: {grid_position: 'UHATHQ,JOSTBL'}
-  components:
-  - name: column_panel_diagrama_flujo
-    properties: {role: elevated-card}
-    type: ColumnPanel
-    layout_properties: {width: 830}
-    components:
-    - name: label_historial_diagrama_flujo
-      properties: {text: HISTORIAL DIAGRAMA DE FLUJO, align: center, bold: true}
-      type: Label
-      layout_properties: {grid_position: 'VCKYCC,EVBWPF'}
-    - name: data_grid_diagrama_flujo
+      layout_properties: {grid_position: 'SKKNRM,LWHQOF'}
+      name: data_grid_plan_control
       properties:
         columns:
-        - {id: ZFZLZP, data_key: id_item, title: '', width: '50'}
-        - {id: JKSDUP, title: MARCA TEMPORAL, data_key: marca_temporal, width: '120'}
-        - {id: VJQQOR, title: USUARIO REGISTRADOR, data_key: usuario_registrador,
-          width: '300'}
-        - {id: OJLQEN, title: DOCUMENTO, data_key: documento, width: ''}
+        - {data_key: id_item, id: ZFZLZP, title: '', width: '50'}
+        - {data_key: marca_temporal, id: JKSDUP, title: MARCA TEMPORAL, width: '120'}
+        - {data_key: usuario_registrador, id: VJQQOR, title: USUARIO REGISTRADOR, width: '300'}
+        - {data_key: documento, id: OJLQEN, title: DOCUMENTO, width: ''}
         role: tonal-data-grid
       type: DataGrid
-      layout_properties: {grid_position: 'STWKKM,RGZWKK'}
-      components:
+    layout_properties: {width: 830}
+    name: column_panel_plan_control
+    properties: {role: elevated-card}
+    type: ColumnPanel
+  layout_properties: {grid_position: 'TAVSVT,SVNAGE'}
+  name: flow_panel_plan_control
+  properties: {align: center, visible: false}
+  type: FlowPanel
+- components:
+  - components:
+    - layout_properties: {grid_position: 'VCKYCC,EVBWPF'}
+      name: label_historial_diagrama_flujo
+      properties: {align: center, bold: true, text: HISTORIAL DIAGRAMA DE FLUJO}
+      type: Label
+    - components:
       - name: repeating_panel_diagrama_flujo
         properties: {item_template: BIBLIOTECAVIRTUAL_PRODUCCION_HISTORIAL.RowTemplate4}
         type: RepeatingPanel
-- name: timer_latido
+      layout_properties: {grid_position: 'STWKKM,RGZWKK'}
+      name: data_grid_diagrama_flujo
+      properties:
+        columns:
+        - {data_key: id_item, id: ZFZLZP, title: '', width: '50'}
+        - {data_key: marca_temporal, id: JKSDUP, title: MARCA TEMPORAL, width: '120'}
+        - {data_key: usuario_registrador, id: VJQQOR, title: USUARIO REGISTRADOR, width: '300'}
+        - {data_key: documento, id: OJLQEN, title: DOCUMENTO, width: ''}
+        role: tonal-data-grid
+      type: DataGrid
+    layout_properties: {width: 830}
+    name: column_panel_diagrama_flujo
+    properties: {role: elevated-card}
+    type: ColumnPanel
+  layout_properties: {grid_position: 'UHATHQ,JOSTBL'}
+  name: flow_panel_diagrama_flujo
+  properties: {align: center, visible: false}
+  type: FlowPanel
+- event_bindings: {tick: timer_latido_tick}
+  layout_properties: {grid_position: 'UHATHQ,QNJHRT'}
+  name: timer_latido
   properties: {interval: 30}
   type: Timer
-  layout_properties: {grid_position: 'UHATHQ,QNJHRT'}
-  event_bindings: {tick: timer_latido_tick}
+container: {type: ColumnPanel}
 is_package: true
