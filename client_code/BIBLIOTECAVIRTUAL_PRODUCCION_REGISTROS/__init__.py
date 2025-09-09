@@ -28,7 +28,7 @@ class BIBLIOTECAVIRTUAL_PRODUCCION_REGISTROS(BIBLIOTECAVIRTUAL_PRODUCCION_REGIST
     
     self.claves = ["amef", "empaque", "instruccion_interna", "plan_control", "diagrama_flujo"]
     self.drop_downs = [self.drop_down_filtro_amef, self.drop_down_filtro_empaque, self.drop_down_filtro_instruccion_interna, self.drop_down_filtro_plan_control, self.drop_down_filtro_diagrama_flujo]
-    self.button_actualizar_click()
+    #self.button_actualizar_click() #################### DESACTIVA CARGAR DE BIBLIOTECA
 
   def subir_archivo(self, datos, **event_args):
     self.datos.update(**datos)
